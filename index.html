@@ -1,0 +1,1773 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-sZISMritaeasAmi7dI/tGdqO60ggDxcmMnEY2sEof8s='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>온도와 부피 탐구실</title>
+<meta name="claude:search" content="중학교 1학년 과학 온도에 따른 기체의 부피 변화 수업용 가상실험실. 유리병과 피펫으로 온도에 따른 눈금을 재어 표와 그래프를 만들고, 기체 입자 모형을 식히고 데우며 비교하고, 탁구공, 피펫, 국 그릇, 열기구, 우유 예시를 관찰하고 정리 문제를 푼다. 아늑한 손그림 느낌의 화면이며 교사 모드가 있다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f3ead2; --paper:#fffaea; --paper2:#fbf2d9; --ink:#4a3a2a; --ink2:#7a6247; --muted:#a58f73; --line:#e3d3ac; --lineD:#cdb889;
+  --leaf:#6fbf4f; --leafD:#4c9435; --sky:#62b8e0; --skyD:#3c8fb8; --wood:#c98f55; --woodD:#9b6634; --peach:#f6a26e; --peachD:#d97c47;
+  --sun:#ffd25a; --berry:#e9615d; --berryD:#bf4441;
+  --ok:#4c9435; --okBg:#e6f4d7; --warn:#9b6634; --warnBg:#fff1cf; --bad:#bf4441; --badBg:#fde4dd;
+  --brand:var(--leaf); --brandInk:#3f7f2b;
+  --r:22px;
+  --sh:0 5px 0 var(--lineD);
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background-color:var(--bg);background-image:radial-gradient(circle at 12px 12px,#eadcb8 2.4px,transparent 2.6px),radial-gradient(circle at 36px 34px,#ecdfbd 2px,transparent 2.2px);background-size:48px 48px;
+  color:var(--ink);font-family:"Gowun Dodum",system-ui,sans-serif;font-size:19px;line-height:1.6;min-height:100vh;display:flex;flex-direction:column;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.jua,h1,h2,h3,h4,.btn,.tabbtn,.chip,.mstep,.seg button,.toggle,.pill,.kicker,.actbtn b,.me-badge{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 버튼: 통통하고 아래로 눌리는 느낌 */
+.btn{border:3px solid var(--lineD);background:var(--paper);border-radius:18px;padding:9px 18px;font-size:20px;display:inline-flex;align-items:center;gap:8px;justify-content:center;
+  box-shadow:0 4px 0 var(--lineD);transition:transform .06s, box-shadow .06s;min-height:52px;color:var(--ink)}
+.btn:active,.btn.on{transform:translateY(4px);box-shadow:0 0 0 var(--lineD)}
+.btn:focus-visible,.tabbtn:focus-visible,.opt:focus-visible,.toggle:focus-visible{outline:3px dashed var(--skyD);outline-offset:3px}
+.btn.primary{background:var(--leaf);border-color:var(--leafD);color:#fff;box-shadow:0 4px 0 var(--leafD)}
+.btn.dark{background:var(--wood);border-color:var(--woodD);color:#fff;box-shadow:0 4px 0 var(--woodD)}
+.btn.teal{background:var(--sky);border-color:var(--skyD);color:#fff;box-shadow:0 4px 0 var(--skyD)}
+.btn.ghost{background:transparent;box-shadow:none;border-color:transparent;text-decoration:underline;text-underline-offset:4px}
+.btn.small{min-height:42px;padding:5px 13px;font-size:17px;border-radius:14px;box-shadow:0 3px 0 var(--lineD)}
+.btn.danger{color:var(--berryD);border-color:#eebcae;box-shadow:0 3px 0 #eebcae}
+.btn.ghost.small{box-shadow:none;border-color:transparent}
+.btn.ghost:active{transform:none}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.hold{background:var(--peach);border-color:var(--peachD);color:#fff;box-shadow:0 5px 0 var(--peachD);font-size:24px;min-height:66px;padding:8px 26px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.btn.hold.on{transform:translateY(5px);box-shadow:0 0 0 var(--peachD)}
+.btn.hold.blue{background:var(--sky);border-color:var(--skyD);box-shadow:0 5px 0 var(--skyD)}
+.btn.hold.blue.on{box-shadow:0 0 0 var(--skyD)}
+.btn.hold.plain{background:var(--paper);border-color:var(--lineD);color:var(--ink);box-shadow:0 5px 0 var(--lineD);font-size:20px;min-height:58px}
+
+.card{background:var(--paper);border-radius:var(--r);border:3px solid var(--line);box-shadow:var(--sh)}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;font-size:17px}
+.ico{width:1.15em;height:1.15em;vertical-align:-.18em;flex:none}
+
+/* 입장 */
+#entry{flex:1;display:flex;align-items:center;justify-content:center;padding:28px 16px}
+.entry-card{width:min(580px,100%);padding:30px 30px 24px;text-align:center;position:relative}
+.entry-card .scene{display:block;width:100%;max-width:460px;margin:0 auto 4px}
+.signboard{display:inline-block;background:var(--wood);color:#fff;border:3px solid var(--woodD);border-radius:16px;padding:6px 26px 8px;box-shadow:0 5px 0 var(--woodD);font-family:Jua,sans-serif;font-size:40px;line-height:1.2;margin:2px 0 6px}
+.entry-card .sub{color:var(--ink2);margin:6px 0 18px;font-size:19px}
+.field{text-align:left;margin:14px 0}
+.field label{display:block;margin-bottom:6px;font-size:20px;font-family:Jua,sans-serif}
+.field input,.field textarea{width:100%;border:3px solid var(--line);border-radius:16px;padding:12px 16px;font-size:22px;background:#fff;outline:none}
+.field textarea{font-size:19px;resize:vertical;min-height:110px}
+.field input:focus,.field textarea:focus{border-color:var(--leaf)}
+.field .help{color:var(--muted);font-size:16px;margin-top:4px}
+.notice{border-radius:16px;padding:11px 16px;text-align:left;font-size:17px;margin:12px 0;border:3px solid}
+.notice.warn{background:var(--warnBg);color:#6e4a1e;border-color:#f0d797}
+.notice.bad{background:var(--badBg);color:#8a2e2b;border-color:#f1bcb0}
+.notice.ok{background:var(--okBg);color:#2f6a20;border-color:#bfe0a4}
+.notice.info{background:#e5f4fb;color:#245d7a;border-color:#b5dcee}
+.entry-card .btn.primary{width:100%;font-size:24px;min-height:62px;margin-top:6px}
+.entry-teacher{margin-top:14px}
+.pubbox{margin-top:12px;border-top:3px dashed var(--line);padding-top:10px}
+.pubbox.on{background:#e5f4fb;border-radius:14px;padding:10px;border-top:none}
+.nickrow{display:flex;gap:8px}
+.nickrow input{flex:1}
+.btn.dice{white-space:nowrap;background:#fff4cc;border-color:#ecd27c;color:#7a5a12;box-shadow:0 4px 0 #ecd27c;font-size:18px}
+.demo-bar{background:var(--sun);color:#5a4210;border-bottom:3px solid #e9b93a;text-align:center;padding:7px 12px;font-size:16px}
+
+/* 위쪽 */
+.topbar{position:sticky;top:0;z-index:20;background:var(--leaf);border-bottom:4px solid var(--leafD)}
+.topbar-in{max-width:1400px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-size:27px;color:#fff;font-family:Jua,sans-serif;text-shadow:0 2px 0 var(--leafD)}
+.brand svg{width:46px;height:46px;flex:none}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;flex:1;justify-content:center}
+.tabbtn{white-space:nowrap;border:3px solid var(--leafD);background:#8fd06f;border-radius:16px;padding:7px 16px;font-size:20px;color:#fff;display:flex;align-items:center;gap:8px;min-height:52px;box-shadow:0 4px 0 var(--leafD);text-shadow:0 1px 0 var(--leafD)}
+.tabbtn .num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--leafD);font-size:17px;text-shadow:none}
+.tabbtn.active{background:var(--paper);color:var(--ink);border-color:var(--paper);box-shadow:0 4px 0 var(--leafD);text-shadow:none}
+.tabbtn.active .num{background:var(--leaf);color:#fff}
+.tabbtn.locked{opacity:.7}
+.tabbtn .lock{font-size:15px}
+.me{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.me-badge{background:var(--paper);border:3px solid var(--leafD);border-radius:999px;padding:5px 14px;font-size:18px}
+.me-badge.teacher{background:var(--wood);color:#fff;border-color:var(--woodD)}
+.topbar .btn.ghost{color:#fff;text-decoration-color:rgba(255,255,255,.6)}
+
+main{flex:1;width:100%;max-width:1400px;margin:0 auto;padding:18px 16px 30px}
+.pane-head{margin:6px 2px 16px}
+.pane-head h2{margin:2px 0 0;font-size:36px;line-height:1.15}
+.pane-head p{margin:4px 0 0;color:var(--ink2);font-size:19px;max-width:70em}
+.kicker{display:inline-block;background:var(--sky);color:#fff;border-radius:12px;padding:2px 12px;font-size:17px;border:3px solid var(--skyD)}
+
+.lockbox{max-width:620px;margin:60px auto;text-align:center;padding:34px 24px}
+.lockbox svg{width:110px;height:110px}
+.lockbox h3{font-size:30px;margin:8px 0}
+
+/* 실험 공통 */
+.lab-grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(320px,1fr);gap:18px;align-items:start}
+.stage{padding:14px}
+.stage canvas{width:100%;height:auto;display:block;border-radius:16px;touch-action:pan-y;border:3px solid var(--line);background:#e9f5ef}
+.ctrlrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.seg{display:inline-flex;background:var(--paper2);border:3px solid var(--line);border-radius:18px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;border-radius:13px;padding:8px 14px;font-size:19px;color:var(--ink2);min-height:46px}
+.seg button.on{background:var(--leaf);color:#fff;box-shadow:0 3px 0 var(--leafD)}
+.toggle{display:inline-flex;align-items:center;gap:10px;font-size:19px;cursor:pointer;user-select:none;background:var(--paper);border:3px solid var(--lineD);padding:6px 14px 6px 8px;border-radius:18px;min-height:52px;box-shadow:0 4px 0 var(--lineD)}
+.toggle .sw{width:54px;height:32px;border-radius:999px;background:#dccba1;position:relative;flex:none;border:2px solid var(--lineD)}
+.toggle .sw::after{content:"";position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s;border:2px solid var(--lineD)}
+.toggle.on .sw{background:var(--leaf);border-color:var(--leafD)}
+.toggle.on .sw::after{left:24px;border-color:var(--leafD)}
+.gauges{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.gauges.three{grid-template-columns:1fr 1fr 1fr}
+.gauge{background:var(--paper2);border:3px solid var(--line);border-radius:18px;padding:9px 14px}
+.gauge .gt{font-size:17px;color:var(--ink2);display:flex;justify-content:space-between;gap:8px;font-family:Jua,sans-serif}
+.gauge .gt b{color:var(--ink);font-weight:400}
+.gauge .bar{height:24px;border-radius:999px;background:#eadbb6;overflow:hidden;margin-top:6px;border:2px solid var(--lineD)}
+.gauge .fill{height:100%;width:0;border-radius:999px;background:var(--peach);transition:width .08s linear}
+.gauge .fill.hot{background:var(--berry)}
+.gauge .fill.blue{background:var(--sky)}
+.gauge .fill.violet{background:#b58ad6}
+.gauge .sub{color:var(--ink2);font-size:16px;margin-top:4px}
+.status{margin-top:10px;font-size:19px;min-height:30px;color:var(--ink2)}
+.side{display:flex;flex-direction:column;gap:16px}
+.side .card{padding:16px 18px}
+.side h3{margin:0 0 10px;font-size:24px;display:flex;align-items:center;gap:8px}
+.cond{margin-bottom:12px}
+.cond .ttl{margin-bottom:6px;font-size:18px;color:var(--ink2);font-family:Jua,sans-serif}
+.cond .seg{display:flex}
+.cond .seg button{flex:1}
+.stepper{display:flex;align-items:center;gap:12px}
+.stepper button{width:56px;height:56px;border-radius:18px;border:3px solid var(--lineD);background:var(--paper);font-size:30px;line-height:1;box-shadow:0 4px 0 var(--lineD);font-family:Jua,sans-serif}
+.stepper button:active{transform:translateY(4px);box-shadow:none}
+.stepper span{font-size:26px;min-width:70px;text-align:center;font-family:Jua,sans-serif}
+.mission-top{padding:16px 18px;margin-bottom:18px;background:#fffdf3;border-color:#ecd27c;box-shadow:0 5px 0 #ecd27c}
+.mtop-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.mtop-h h3{margin:0;font-size:26px}
+.mstep-row{display:flex;gap:8px;flex-wrap:wrap}
+.mstep{border:3px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 16px;font-size:19px;min-height:46px;box-shadow:0 3px 0 var(--line)}
+.mstep.done{background:var(--okBg);border-color:#bfe0a4;color:var(--leafD);box-shadow:0 3px 0 #bfe0a4}
+.mstep.on{background:var(--sun);border-color:#e9b93a;color:#5a4210;box-shadow:0 3px 0 #e9b93a}
+.mbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;font-size:20px;background:var(--paper2);border-radius:18px;padding:14px 16px;border:3px dashed var(--line)}
+.mbody .how{line-height:1.65}
+@media (max-width:900px){.mbody{grid-template-columns:1fr}}
+.chk{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:17px;margin-top:6px}
+.chk.yes{color:var(--leafD)}
+.q{margin:10px 0 8px;font-family:Jua,sans-serif;font-size:21px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{border:3px solid var(--line);background:#fff;border-radius:16px;padding:9px 14px;text-align:left;font-size:18px;box-shadow:0 3px 0 var(--line)}
+.opt:hover{border-color:var(--lineD)}
+.opt.right{border-color:var(--leaf);background:var(--okBg);box-shadow:0 3px 0 var(--leaf)}
+.opt.wrong{border-color:var(--berry);background:var(--badBg);box-shadow:0 3px 0 var(--berry)}
+.fb{margin-top:8px;border-radius:14px;padding:10px 12px;font-size:17px}
+.fb.ok{background:var(--okBg);color:#2f6a20}
+.fb.no{background:var(--badBg);color:#8a2e2b}
+.fb.wait{background:#efe6cc;color:var(--ink2);font-size:19px}
+.fill-sent{line-height:2.4;font-size:19px}
+.fill-sent select{font-size:19px;border:3px solid var(--leaf);border-radius:12px;padding:3px 8px;background:#fff;font-family:Jua,sans-serif}
+.records{width:100%;border-collapse:collapse;font-size:17px}
+.records th{color:var(--muted);text-align:left;font-weight:400;padding:4px;border-bottom:3px solid var(--line);font-size:15px}
+.records td{padding:7px 4px;border-bottom:2px dashed var(--line);vertical-align:middle}
+.rbar{height:16px;border-radius:999px;min-width:6px;border:2px solid rgba(0,0,0,.12)}
+.empty{color:var(--muted);font-size:17px;padding:6px 0}
+.textbook{background:#e5f4fb;border:3px dashed var(--skyD);border-radius:18px;padding:14px 16px;color:#245d7a;font-size:20px;margin-top:12px;font-family:Jua,sans-serif}
+.textbook ol{margin:8px 0 0;padding-left:26px;font-family:"Gowun Dodum",sans-serif;color:var(--ink);font-size:19px}
+.textbook li{margin:4px 0}
+.safety{background:var(--warnBg);border:3px solid #f0d797;border-radius:16px;padding:10px 14px;font-size:17px;color:#6e4a1e}
+
+.actpick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.actbtn{border:3px solid var(--line);background:var(--paper);border-radius:20px;padding:10px 14px;text-align:left;display:flex;gap:12px;align-items:center;min-height:86px;box-shadow:var(--sh)}
+.actbtn svg{width:54px;height:54px;flex:none}
+.actbtn b{display:block;font-size:22px}
+.actbtn span.s{font-size:16px;color:var(--ink2)}
+.actbtn.on{border-color:#e9b93a;background:#fff6d6;box-shadow:0 5px 0 #e9b93a}
+.actbtn .done{margin-left:auto;font-family:Jua,sans-serif;color:var(--leafD);font-size:17px;white-space:nowrap}
+
+/* 담벼락 */
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:3px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 16px;font-size:18px;min-height:44px;box-shadow:0 3px 0 var(--line)}
+.chip.on{background:var(--wood);color:#fff;border-color:var(--woodD);box-shadow:0 3px 0 var(--woodD)}
+
+/* 창 */
+.modal{position:fixed;inset:0;background:rgba(74,58,42,.45);z-index:100;display:flex;align-items:flex-start;justify-content:center;padding:28px 12px;overflow:auto}
+.modal-box{background:var(--paper);border-radius:26px;width:min(640px,100%);padding:22px 24px 20px;border:4px solid var(--lineD);box-shadow:0 7px 0 var(--lineD);position:relative;margin:auto 0}
+.modal-box.wide{width:min(860px,100%)}
+.modal-box h3{margin:0 0 6px;font-size:28px}
+.modal-x{position:absolute;top:12px;right:12px;width:46px;height:46px;border-radius:50%;border:3px solid var(--lineD);background:var(--paper2);font-size:20px}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+
+/* 교사 */
+#teacher{flex:1}
+.t-head{background:var(--wood);border-bottom:4px solid var(--woodD)}
+.t-head .brand{text-shadow:0 2px 0 var(--woodD)}
+.t-nav{display:flex;gap:8px;flex-wrap:wrap;flex:1;justify-content:center}
+.t-nav button{background:#dca974;border:3px solid var(--woodD);color:#fff;border-radius:16px;padding:6px 16px;font-size:19px;min-height:50px;box-shadow:0 4px 0 var(--woodD);font-family:Jua,sans-serif}
+.t-nav button.on{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.badge{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:999px;background:var(--berry);color:#fff;font-size:14px;padding:0 6px;margin-left:6px}
+.t-body{max-width:1400px;margin:0 auto;padding:20px 16px 40px;width:100%}
+.tabsw{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.tabsw .card{padding:18px;display:flex;flex-direction:column;gap:10px}
+.tabsw h4{margin:0;font-size:24px}
+.bigswitch{display:flex;gap:8px}
+.bigswitch button{flex:1;min-height:56px;border-radius:16px;border:3px solid var(--lineD);background:var(--paper);font-size:20px;box-shadow:0 4px 0 var(--lineD);font-family:Jua,sans-serif}
+.bigswitch button.on.open{background:var(--leaf);border-color:var(--leafD);color:#fff;box-shadow:0 4px 0 var(--leafD)}
+.bigswitch button.on.close{background:var(--berry);border-color:var(--berryD);color:#fff;box-shadow:0 4px 0 var(--berryD)}
+.ttable{width:100%;border-collapse:separate;border-spacing:0;background:var(--paper);border-radius:18px;overflow:hidden;font-size:17px;border:3px solid var(--line)}
+.ttable th{background:var(--paper2);text-align:left;padding:10px;font-size:16px;color:var(--ink2);font-weight:400;font-family:Jua,sans-serif}
+.ttable td{padding:9px 10px;border-top:2px dashed var(--line);vertical-align:middle}
+.ttable .marks{white-space:nowrap}
+.ttable .marks span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;margin-right:3px;font-size:14px;background:#efe6cc;color:#bba987;font-family:Jua,sans-serif}
+.ttable .marks span.y{background:var(--leaf);color:#fff}
+.req{display:flex;align-items:center;gap:12px;background:var(--paper);border-radius:18px;padding:12px 16px;margin-bottom:10px;border:3px solid var(--line);flex-wrap:wrap}
+.req .arrow{color:var(--muted)}
+
+footer.copy{text-align:center;color:#9a8566;font-size:13px;padding:14px 16px 18px;line-height:1.6;border-top:3px dashed var(--line);background:var(--bg)}
+
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--wood);border:3px solid var(--woodD);color:#fff;padding:12px 22px;border-radius:18px;font-size:19px;z-index:200;transition:all .25s;max-width:min(92vw,620px);text-align:center;pointer-events:none;font-family:Jua,sans-serif;box-shadow:0 5px 0 var(--woodD)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:1500px){.tabs{order:3;flex-basis:100%;justify-content:flex-start}.brand{flex:1}}
+@media (max-width:1250px){.actpick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1050px){.lab-grid{grid-template-columns:1fr}}
+@media (max-width:760px){
+  body{font-size:18px}
+  .tabbtn{padding:6px 11px;font-size:18px}
+  .tabbtn .lbl-long{display:none}
+  .pane-head h2{font-size:28px}
+  .entry-card{padding:24px 16px}
+  .signboard{font-size:32px}
+  .actpick{grid-template-columns:1fr}
+  .gauges,.gauges.three{grid-template-columns:1fr}
+}
+
+.cvwrap{position:relative}
+.pvtable{width:100%;border-collapse:separate;border-spacing:0;font-size:20px;border:3px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.pvtable th{background:var(--paper2);font-family:Jua,sans-serif;font-weight:400;padding:8px 6px;font-size:19px}
+.pvtable td{padding:7px 8px;border-top:2px dashed var(--line);text-align:center}
+.pvtable td.v{font-family:Jua,sans-serif;font-size:23px}
+.pvtable tr.now td{background:#fff6d6}
+#partTable td:first-child{text-align:left;font-size:18px}
+#partTable td:not(:first-child){font-family:Jua,sans-serif;white-space:nowrap}
+.tnote{color:var(--ink2);font-size:16px;margin-top:8px;line-height:1.5}
+.fill-row{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;border-bottom:2px dashed var(--line);padding:6px 0;line-height:1.5}
+.gauges.one{grid-template-columns:1fr;margin-top:0}
+.guide{padding:18px 20px;margin-bottom:18px}
+.guide h3{margin:0 0 12px;font-size:26px}
+.steps{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--paper2);border:3px solid var(--line);border-radius:18px;padding:12px 14px}
+.steps b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:22px}
+.steps b::before{content:counter(s);display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--sky);color:#fff;margin-right:8px}
+.steps span{font-size:18px}
+@media (max-width:1050px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}.ctrlrow .btn{flex:1 1 auto}}
+.prep{display:flex;gap:18px;align-items:center;margin-bottom:14px}
+.prep img{width:112px;flex:none}
+.prep b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:21px;color:var(--woodD)}
+.prep span{display:block;font-size:19px;margin-bottom:8px}
+.t-nav button,.t-head .brand,.obt th{white-space:nowrap}.obt td:nth-child(2),.ttable td b{white-space:nowrap}.obt{min-width:760px}
+@media (max-width:760px){.t-head .topbar-in{flex-wrap:wrap}.t-head .me{order:2;flex:1 1 100%;display:flex;gap:8px;flex-wrap:wrap}.t-nav{order:3;flex:1 1 100%;justify-content:flex-start}.t-nav button{font-size:17px;padding:5px 12px;min-height:44px}}
+.vq{margin:0 0 12px;font-size:21px}
+.vars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.vars>div{border:3px solid;border-radius:18px;padding:12px 16px}
+.vars b{font-family:Jua,sans-serif;font-weight:400;font-size:20px}
+.vars i{font-style:normal;font-size:16px;color:var(--ink2);margin-left:8px}
+.vars strong{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:29px;line-height:1.35}
+.vars span{font-size:18px}
+.vars .v1{background:#fff1e4;border-color:#f3c19c}.vars .v1 strong{color:#b4561f}
+.vars .v2{background:#e5f4fb;border-color:#b5dcee}.vars .v2 strong{color:#2f6f94}
+.vars .v3{background:var(--okBg);border-color:#bfe0a4}.vars .v3 strong{color:#3f7f2b}
+.vwhy{display:flex;gap:16px;align-items:center;background:var(--warnBg);border:3px solid #f0d797;border-radius:18px;padding:12px 16px;font-size:19px}
+.vwhy svg{width:36px;flex:none}
+.vwhy b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:22px}
+.vwhy b.in{display:inline;font-size:20px;color:var(--berryD)}
+@media (max-width:760px){.vars{grid-template-columns:1fr}}
+.expno{background:var(--sky);border:3px solid var(--skyD);color:#fff;border-radius:14px;padding:1px 14px;margin-right:10px;font-size:22px}
+.steps.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1050px){.steps.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.steps.four{grid-template-columns:1fr}}
+details.guide summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+details.guide summary::-webkit-details-marker{display:none}
+details.guide summary h3{margin:0}
+details.guide summary::after{content:"펼치기";font-family:Jua,sans-serif;font-size:17px;background:var(--paper2);border:3px solid var(--lineD);border-radius:14px;padding:3px 14px;white-space:nowrap}
+details.guide[open] summary{margin-bottom:12px}
+details.guide[open] summary::after{content:"접기"}
+.lab-grid + .mission-top{margin:18px 0 0}
+.chain{margin:0;padding:0;list-style:none;counter-reset:c}
+.chain li{counter-increment:c;position:relative;padding:0 0 10px 42px;font-size:19px;line-height:1.5}
+.chain li::before{content:counter(c);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--leaf);color:#fff;display:grid;place-items:center;font-family:Jua,sans-serif}
+.chain li:not(:last-child)::after{content:"";position:absolute;left:13px;top:32px;bottom:2px;width:4px;border-radius:2px;background:#cfe8bd}
+.chain b{font-family:Jua,sans-serif;font-weight:400;color:var(--berryD)}
+#lifePick .actbtn{min-height:70px}
+.pvtable.pk{margin-top:14px}
+.pvtable.pk td{text-align:left;font-size:18px}
+.pvtable.pk td:first-child{width:30%;color:var(--muted)}
+.linkb{border:0;background:none;padding:4px 0;font-family:Jua,sans-serif;font-size:19px;color:var(--skyD);text-decoration:underline;text-underline-offset:4px;text-align:left}
+@media (max-width:760px){#lifePick{grid-template-columns:repeat(2,minmax(0,1fr))}#lifePick .actbtn{padding:8px 10px}#lifePick .actbtn b{font-size:19px}}
+@media (min-width:761px){#lifePick{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pklab{display:block;font-family:Jua,sans-serif;font-size:23px;margin-top:12px}
+.lzp{font-size:20px;margin:0 0 10px}#pkSay{margin-top:12px}
+.btn.okb{background:var(--okBg)}
+.found{display:inline-flex;flex-wrap:wrap;gap:8px}
+#lifeStage{scroll-margin-top:130px}
+@media (min-width:1051px){.lab-grid.park{grid-template-columns:repeat(2,minmax(0,1fr))}.lab-grid.park .side{grid-column:1/-1}.lab-grid.park .side #lzInfo .gauges{grid-template-columns:1fr 1fr}}
+
+
+/* 온도와 부피 탐구실 */
+.btn.warmb{background:var(--peach);border-color:var(--peachD);color:#fff;box-shadow:0 4px 0 var(--peachD)}
+.btn.warmb:active{box-shadow:0 0 0 var(--peachD)}
+.pvtable.tight td{padding:4px 8px}
+.bar.ref{position:relative}.bar.ref::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:3px dashed var(--ink)}
+#lifePick{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:1100px){#lifePick{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){#lifePick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#pane-quiz .mbody{grid-template-columns:1fr}
+.qzs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.qz{background:#fff;border:3px solid var(--line);border-radius:18px;padding:14px 16px}
+.qz.ok{border-color:#bfe0a4;background:var(--okBg)}.qz.no{border-color:#f1bcb0;background:var(--badBg)}
+.qz p{margin:0 0 10px;font-size:21px;line-height:1.5}
+.qz .two{display:flex;gap:10px}.qz .two .btn{flex:1}
+.qz .btn.t{background:var(--peach);border-color:var(--peachD);color:#fff;box-shadow:0 4px 0 var(--peachD)}
+.qz .btn.p{background:var(--sky);border-color:var(--skyD);color:#fff;box-shadow:0 4px 0 var(--skyD)}
+.qz .btn:disabled{opacity:.35}.qz .btn.pick:disabled{opacity:1}
+.qz .fb{margin-top:10px;font-size:18px;background:transparent;padding:0}
+@media (max-width:760px){.qzs{grid-template-columns:1fr}}
+#t-rec canvas{width:100%;max-width:900px;height:auto;display:block;border-radius:16px;border:3px solid var(--line);background:#fffdf6;touch-action:pan-y;margin-bottom:14px}
+.rect td{white-space:nowrap}
+</style>
+</head>
+<body>
+
+<!-- ================= 입장 화면 ================= -->
+<div class="demo-bar hidden" id="demoBar2"></div>
+<section id="entry">
+  <div class="entry-card card">
+    <svg class="scene" viewBox="0 0 460 150" aria-hidden="true">
+<path d="M0 120c60-30 130-30 200-8s150 20 260-14v52H0z" fill="#8fd06f" stroke="#4a3a2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M54 64c0-14 22-14 22 0 10-2 14 12 4 14H50c-10-2-6-16 4-14z" fill="#fff" stroke="#4a3a2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M330 40c0-12 20-12 20 0 9-2 12 10 4 12h-28c-9-2-5-14 4-12z" fill="#fff" stroke="#4a3a2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="378" y="74" width="10" height="36" rx="3" fill="#c98f55" stroke="#4a3a2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="383" cy="64" r="22" fill="#6fbf4f" stroke="#4a3a2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="374" cy="58" r="3" fill="#e9615d"/><circle cx="392" cy="68" r="3" fill="#e9615d"/>
+<path d="M230 78c-12 0-19-10-19-21s7-20 19-20 19 9 19 20-7 21-19 21z" fill="#f6a26e" stroke="#4a3a2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M226 82l4-4 4 4z" fill="#f6a26e" stroke="#4a3a2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M230 82c0 10-8 12-4 26" fill="none" stroke="#4a3a2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="222" cy="52" r="3.6" fill="#62b8e0"/><circle cx="236" cy="48" r="3.6" fill="#62b8e0"/><circle cx="232" cy="62" r="3.6" fill="#62b8e0"/><circle cx="221" cy="65" r="3.6" fill="#62b8e0"/>
+<path d="M219 47c2-5 6-7 10-7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+<path d="M120 112V82c0-10 8-12 10-18V54h16v10c2 6 10 8 10 18v30z" fill="#d9eef7" stroke="#4a3a2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="133" y="8" width="10" height="42" rx="2" fill="#fffaea" stroke="#4a3a2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M135 22h6v10h-6z" fill="#e9615d"/><rect x="127" y="46" width="22" height="10" rx="3" fill="#7c6f86" stroke="#4a3a2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="130" cy="88" r="3.4" fill="#62b8e0"/><circle cx="146" cy="84" r="3.4" fill="#62b8e0"/><circle cx="139" cy="101" r="3.4" fill="#62b8e0"/><path d="M298 58a6 6 0 0112 0v34a11 11 0 11-12 0z" fill="#fff" stroke="#4a3a2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="304" cy="100" r="6" fill="#e9615d"/><path d="M304 100V72" stroke="#e9615d" stroke-width="5" stroke-linecap="round"/>
+<path d="M336 116l6-11 6 11" fill="none" stroke="#4c9435" stroke-width="3" stroke-linecap="round"/><path d="M80 118l5-9 5 9" fill="none" stroke="#4c9435" stroke-width="3" stroke-linecap="round"/>
+</svg>
+    <h1 class="signboard">온도와 부피 탐구실</h1>
+    <p class="sub">데우면 늘어나고, 식히면 줄어드는 기체를 탐구해요</p>
+    <div id="cfgError" class="notice bad hidden">설정 파일(config.js)에 Supabase 주소와 키가 아직 없어요. 선생님께 알려 주세요.</div>
+    <form id="entryForm" autocomplete="off">
+      <div class="field">
+        <label for="inSid">학번</label>
+        <input id="inSid" inputmode="numeric" maxlength="5" placeholder="예) 10612" required>
+        <div class="help" id="sidHelp">1학년 6반 12번은 10612</div>
+      </div>
+      <div class="field">
+        <label for="inNick">닉네임</label>
+        <div class="nickrow"><input id="inNick" maxlength="10" placeholder="2~10글자 (한글·영어·숫자)" required><button class="btn dice" type="button" data-target="inNick"><svg viewBox="0 0 24 24" class="ico"><rect x="3" y="3" width="18" height="18" rx="5" fill="#fff" stroke="#7a5a12" stroke-width="2.2"/><circle cx="8.5" cy="8.5" r="1.7" fill="#7a5a12"/><circle cx="15.5" cy="15.5" r="1.7" fill="#7a5a12"/><circle cx="12" cy="12" r="1.7" fill="#7a5a12"/></svg> 랜덤 닉네임</button></div>
+        <div class="help">짓기 어려우면 랜덤 닉네임 버튼을 눌러 보세요. 마음에 들 때까지 여러 번 눌러도 돼요.</div>
+      </div>
+      <div class="notice warn"><b>닉네임에 실명을 쓰지 마세요.</b><br>한 번 입장하면 다른 이름으로 바꿀 수 없어요. 닉네임을 바꾸려면 선생님 승인이 필요해요. 이상한 닉네임이나 욕설은 선생님이 모두 확인할 수 있어요.</div>
+      <div id="entryErr" class="notice bad hidden"></div>
+      <button class="btn primary" id="entryBtn" type="submit">입장하기</button>
+    </form>
+    <div id="pubEntry" class="hidden" style="margin-top:16px;border-top:2px dashed var(--line);padding-top:14px">
+      <button class="btn" id="pubBtn" type="button" style="width:100%">로그인 없이 둘러보기</button>
+      <div class="help" style="text-align:center;margin-top:6px">선생님이 열어 둔 활동만 할 수 있어요. 기록은 저장되지 않아요.</div>
+    </div>
+    <div class="entry-teacher"><button class="btn ghost small" id="entryTeacherBtn" type="button">교사 모드</button></div>
+  </div>
+</section>
+
+<!-- ================= 메인 ================= -->
+<section id="main" class="hidden" style="flex:1;display:flex;flex-direction:column">
+  <div class="topbar"><div class="topbar-in">
+    <div class="brand"><svg viewBox="0 0 48 48" ><path d="M24 33c-8 0-13-7-13-14S16 5 24 5s13 7 13 14-5 14-13 14z" fill="#f6a26e" stroke="#4a3a2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M21 36l3-3 3 3z" fill="#f6a26e" stroke="#4a3a2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 36c0 4-4 5-2 9" fill="none" stroke="#4a3a2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="19" cy="15" r="2.6" fill="#62b8e0"/><circle cx="28" cy="13" r="2.6" fill="#62b8e0"/><circle cx="25" cy="22" r="2.6" fill="#62b8e0"/><path d="M15 15c1-4 4-6 7-6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>온도와 부피 탐구실</div>
+    <nav class="tabs" id="tabs">
+      <button class="tabbtn" data-tab="lab"><span class="num">1</span><span>온도와 부피 실험</span><span class="lock hidden">(닫힘)</span></button>
+      <button class="tabbtn" data-tab="part"><span class="num">2</span><span>입자 모형</span><span class="lock hidden">(닫힘)</span></button>
+      <button class="tabbtn" data-tab="life"><span class="num">3</span><span>생활 속 예시</span><span class="lock hidden">(닫힘)</span></button>
+      <button class="tabbtn" data-tab="quiz"><span class="num">4</span><span>정리 문제</span><span class="lock hidden">(닫힘)</span></button>
+    </nav>
+    <div class="me">
+      <span class="me-badge" id="meBadge"></span>
+      <button class="btn small ghost" id="nickReqBtn" type="button">닉네임 변경 요청</button>
+      <button class="btn small ghost hidden" id="loginBtn" type="button">입장하기</button>
+      <button class="btn small ghost" id="teacherBtn" type="button">교사 모드</button>
+    </div>
+  </div></div>
+
+  <main>
+    <div id="lockedPane" class="lockbox card hidden">
+      <svg viewBox="0 0 110 110"><rect x="14" y="40" width="82" height="44" rx="10" fill="#c98f55" stroke="#4a3a2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M30 84v18M80 84v18" stroke="#4a3a2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M40 40V28a15 15 0 0130 0v12" fill="none" stroke="#4a3a2a" stroke-width="5" stroke-linecap="round"/><circle cx="55" cy="58" r="6" fill="#4a3a2a"/><path d="M55 62v10" stroke="#4a3a2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <h3>아직 열리지 않은 활동이에요</h3>
+      <p>선생님이 이 활동을 열면 바로 시작할 수 있어요. 잠시 기다려 주세요!</p>
+    </div>
+
+    <!-- ===== 탭 1: 온도와 부피 실험 (교과서 208~209쪽) ===== -->
+    <div id="pane-lab" class="pane hidden">
+      <div class="pane-head">
+        <div><div class="kicker">교과서 208~209쪽 탐구</div><h2>온도가 변하면 기체의 부피는 어떻게 될까?</h2>
+        <p>유리병 속 공기를 데웠다가 식히면서, 피펫 속 <b>색소가 어디까지 움직이는지</b> 눈금을 읽어요.</p></div>
+      </div>
+      <details class="card guide" id="varsBox" open>
+        <summary><h3>실험하기 전에: 무엇을 같게 하고, 무엇을 다르게 할까?</h3></summary>
+        <p class="vq">알아볼 것: <b>온도에 따라 기체의 부피는 어떻게 변할까?</b></p>
+        <div class="vars">
+          <div class="v1"><b>다르게 할 것</b><i>조작 변인</i><strong>온도</strong><span>유리병을 담근 물의 온도를 바꿔요.</span></div>
+          <div class="v2"><b>변화를 살펴볼 것</b><i>종속 변인</i><strong>부피</strong><span>유리병 속 기체의 부피가 변하면 색소가 움직여요. 그 위치를 피펫 눈금으로 읽어요.</span></div>
+          <div class="v3"><b>같게 할 것</b><i>통제 변인</i><strong>압력, 기체의 양</strong><span>색소가 자유롭게 움직여 압력이 일정하게 유지되고, 기체는 밖으로 새지 않아요.</span></div>
+        </div>
+        <div class="vwhy"><svg viewBox="0 0 60 92" aria-hidden="true"><path d="M26 4h8v36h-8z" fill="#fff" stroke="#4a3a2a" stroke-width="3"/><path d="M26 16h8v9h-8z" fill="#e9615d"/><path d="M20 38h20v9H20z" fill="#7c6f86" stroke="#4a3a2a" stroke-width="3"/><path d="M22 47h16v8c10 3 14 8 14 16v13a5 5 0 01-5 5H13a5 5 0 01-5-5V71c0-8 4-13 14-16z" fill="#d9eef7" stroke="#4a3a2a" stroke-width="3" stroke-linejoin="round"/></svg><div><b>피펫 눈금은 기체의 부피일까?</b>아니에요. 유리병 속 기체의 부피가 <b class="in">줄어들면 색소가 내려와 눈금 값이 작아지고, 늘어나면 색소가 올라가 눈금 값이 커져요.</b> 눈금은 부피가 얼마나 변했는지 알려 줘요.</div></div>
+      </details>
+      <div class="card mission-top"><div id="labMissions"></div></div>
+      <div class="lab-grid">
+        <div class="card stage">
+          <div class="ctrlrow" style="margin:0 0 12px">
+            <button class="btn dark" id="labIn" type="button">약 60 ℃ 물 붓기</button>
+            <button class="btn teal" id="labCool" type="button">물 식히기</button>
+            <button class="btn warmb" id="labHeat" type="button">물 데우기</button>
+            <button class="btn primary" id="labRec" type="button">눈금 기록하기</button>
+          </div>
+          <canvas id="labCanvas" width="1000" height="680" aria-label="유리병과 피펫 실험 장치, 온도에 따른 피펫 눈금 그래프"></canvas>
+          <div class="status" id="labStatus"></div>
+        </div>
+        <div class="side">
+          <div class="card">
+            <h3>실험 기록표</h3>
+            <table class="pvtable tight" id="labTable"></table>
+            <div class="tnote">50 ℃부터 2 ℃ 낮아질 때마다 색소 <b>아랫부분</b>의 눈금을 읽어요.</div>
+          </div>
+          <div class="card" id="clsCard">
+            <h3>우리 반 그래프와 비교</h3>
+            <div class="toggle" id="clsTog" role="switch" aria-checked="false" tabindex="0"><span class="sw"></span>친구들 그래프 겹쳐 보기</div>
+            <div class="tnote" id="clsNote">아홉 온도를 모두 기록하면 볼 수 있어요. 친구의 학번과 닉네임은 나오지 않아요.</div>
+          </div>
+          <div class="safety"><b>실제 실험이라면</b> 뜨거운 물에 화상을 입지 않도록 내열 장갑을 껴요. 유리 기구가 깨지지 않게 조심해요.</div>
+          <button class="btn small" id="labReset" type="button">실험 처음부터 다시 하기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 탭 2: 입자 모형 (교과서 210~211쪽) ===== -->
+    <div id="pane-part" class="pane hidden">
+      <div class="pane-head">
+        <div><div class="kicker">교과서 210~211쪽 해 보기</div><h2>온도가 변할 때 기체 입자는 어떻게 움직일까?</h2>
+        <p>두 통에는 <b>같은 양의 기체</b>가 들어 있고, 똑같은 추가 누르고 있어 <b>압력도 같아요.</b> (나)의 온도만 바꿔서 (가)와 비교해 보세요.</p></div>
+      </div>
+      <div class="card mission-top"><div id="partMissions"></div></div>
+      <div class="lab-grid">
+        <div class="card stage">
+          <div class="ctrlrow" style="margin:0 0 12px">
+            <button class="btn hold blue" id="partCold" type="button">꾹 눌러 식히기</button>
+            <button class="btn hold" id="partHot" type="button">꾹 눌러 데우기</button>
+            <button class="btn" id="partHome" type="button">(가)와 같은 온도로</button>
+            <div class="toggle" id="partArrows" role="switch" aria-checked="false" tabindex="0"><span class="sw"></span>빠르기 화살표</div>
+          </div>
+          <canvas id="partCanvas" width="1000" height="620" aria-label="온도가 다른 두 통 속 기체 입자 모형"></canvas>
+          <div class="status" id="partStatus"></div>
+        </div>
+        <div class="side">
+          <div class="card">
+            <h3>(나)는 (가)와 비교하면?</h3>
+            <div class="gauges one">
+              <div class="gauge"><div class="gt">온도 <b id="pgT">-</b></div><div class="bar ref"><div class="fill hot" id="pgTf"></div></div></div>
+              <div class="gauge"><div class="gt">벽면에 충돌하는 세기 <b id="pgS">-</b></div><div class="bar ref"><div class="fill" id="pgSf"></div></div></div>
+              <div class="gauge"><div class="gt">기체의 부피 <b id="pgV">-</b></div><div class="bar ref"><div class="fill violet" id="pgVf"></div></div></div>
+            </div>
+            <div class="tnote">막대 가운데의 점선이 (가)의 값이에요. 벽에 세게 충돌할수록 빨간 표시가 크게 나타나요.</div>
+          </div>
+          <div class="safety"><b>모형이에요</b> 빠르기와 부피의 변화가 잘 보이도록 실제보다 크게 나타냈어요. 진짜 기체 입자는 눈에 보이지 않을 만큼 작고, 수가 훨씬 많아요.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 탭 3: 생활 속 예시 (교과서 212~213쪽) ===== -->
+    <div id="pane-life" class="pane hidden">
+      <div class="pane-head">
+        <div><div class="kicker" id="lifeKick">교과서 212쪽</div><h2>생활 속 온도에 따른 기체의 부피 변화</h2></div>
+      </div>
+      <div class="card mission-top"><div id="lifeMissions"></div></div>
+      <div class="actpick" id="lifePick">
+        <button class="actbtn" data-act="ball" type="button"><span><b>찌그러진 탁구공</b><span class="s">따뜻한 물에 넣으면?</span></span><span class="done"></span></button>
+        <button class="actbtn" data-act="pip" type="button"><span><b>피펫 속 액체 방울</b><span class="s">손으로 잡으면?</span></span><span class="done"></span></button>
+        <button class="actbtn" data-act="bowl" type="button"><span><b>뜨거운 국 그릇</b><span class="s">저절로 움직인다고?</span></span><span class="done"></span></button>
+        <button class="actbtn" data-act="air" type="button"><span><b>열기구</b><span class="s">불을 붙이면?</span></span><span class="done"></span></button>
+        <button class="actbtn" data-act="milk" type="button"><span><b>냉장고 속 우유</b><span class="s">꺼내 놓으면?</span></span><span class="done"></span></button>
+      </div>
+      <div class="lab-grid">
+        <div class="card stage" id="lifeStage">
+          <div class="ctrlrow" style="margin:0 0 12px"><button class="btn teal" id="lifeGo" type="button"></button><button class="btn" id="lifeBack" type="button">처음으로</button></div>
+          <canvas id="lifeCanvas" width="1000" height="600" aria-label="생활 속 예시를 입자 모형으로 보는 화면"></canvas>
+          <div class="status" id="lifeStatus"></div>
+        </div>
+        <div class="side">
+          <div class="card">
+            <h3 id="lxTitle"></h3>
+            <div id="lxWait" class="fb wait">위의 버튼을 눌러 어떤 일이 일어나는지 먼저 관찰해요. 다 보면 여기에 설명이 나타나요.</div>
+            <ol class="chain" id="lxChain"></ol>
+            <div class="gauges one" style="margin-top:12px">
+              <div class="gauge"><div class="gt">기체의 온도 <b id="lgT">-</b></div><div class="bar"><div class="fill hot" id="lgTf"></div></div></div>
+              <div class="gauge"><div class="gt">기체의 부피 <b id="lgV">-</b></div><div class="bar"><div class="fill violet" id="lgVf"></div></div></div>
+            </div>
+            <div class="tnote">변화가 잘 보이도록 실제보다 크게 나타냈어요.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 탭 4: 정리 문제 ===== -->
+    <div id="pane-quiz" class="pane hidden">
+      <div class="pane-head">
+        <div><div class="kicker">교과서 215쪽 스스로 정리하기</div><h2>온도 때문일까, 압력 때문일까?</h2>
+        <p>지난 시간에 배운 <b>압력과 부피</b>, 이번에 배운 <b>온도와 부피</b>를 구별하며 정리해요.</p></div>
+      </div>
+      <div class="card mission-top"><div id="quizMissions"></div></div>
+    </div>
+  </main>
+</section>
+
+<!-- ================= 교사 화면 ================= -->
+<section id="teacher" class="hidden">
+  <div class="t-head"><div class="topbar-in">
+    <div class="brand"><svg viewBox="0 0 48 48" ><path d="M24 33c-8 0-13-7-13-14S16 5 24 5s13 7 13 14-5 14-13 14z" fill="#f6a26e" stroke="#4a3a2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M21 36l3-3 3 3z" fill="#f6a26e" stroke="#4a3a2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 36c0 4-4 5-2 9" fill="none" stroke="#4a3a2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="19" cy="15" r="2.6" fill="#62b8e0"/><circle cx="28" cy="13" r="2.6" fill="#62b8e0"/><circle cx="25" cy="22" r="2.6" fill="#62b8e0"/><path d="M15 15c1-4 4-6 7-6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>교사 모드</div>
+    <nav class="t-nav" id="tNav">
+      <button data-t="tabs" class="on" type="button">활동 열기·닫기</button>
+      <button data-t="students" type="button">학생 현황</button>
+      <button data-t="rec" type="button">반별 그래프</button>
+      <button data-t="nicks" type="button">닉네임 요청<span class="badge hidden" id="nickBadge">0</span></button>
+    </nav>
+    <div class="me">
+      <button class="btn small" id="tToClass" type="button">수업 화면 보기</button>
+      <button class="btn small dark" id="tLogout" type="button" style="border-color:#fff3">교사 모드 나가기</button>
+    </div>
+  </div></div>
+  <div class="t-body">
+    <div id="t-tabs">
+      <p style="margin-top:0;color:var(--ink2)">버튼을 누르면 학생 화면에 몇 초 안에 반영돼요. 처음에는 모두 닫혀 있어요.</p>
+      <div class="tabsw" id="tabSwitches"></div>
+    </div>
+    <div id="t-students" class="hidden">
+      <div class="wall-top"><div class="chips" id="tStuChips"></div><span id="tStuSum" style="font-weight:800;color:var(--ink2)"></span></div>
+      <div style="overflow:auto"><table class="ttable" id="tStuTable"></table></div>
+      <p style="color:var(--ink2);font-size:17px">마친 칸이 초록색으로 표시돼요. 온도와 부피 실험 ①장치 준비 ②눈금 읽기 ③다시 데우고 정리, 입자 모형 ①식혀 보기 ②비교표 ③설명, 생활 속 예시 ①탁구공 ②피펫 ③국 그릇 ④열기구 ⑤우유, 정리 문제 ①온도? 압력? ②온도를 높이면 ③비교하기. '기록 삭제'를 누르면 그 학생이 다시 입장할 수 있어요.</p>
+    </div>
+    <div id="t-rec" class="hidden">
+      <div class="wall-top"><div class="chips" id="tRecChips"></div><span id="tRecSum" style="font-weight:800;color:var(--ink2)"></span></div>
+      <canvas id="tRecCv" width="900" height="520" aria-label="학생들이 측정한 온도에 따른 피펫 눈금 그래프"></canvas>
+      <p style="font-size:18px;color:var(--ink2)">교과서 209쪽 정리하기 3번에 써요. 학생마다 처음 눈금이 조금씩 다르게 나오도록 만들었어요. 공통점은 온도가 낮아질수록 눈금이 일정하게 작아지는 것, 차이점은 같은 온도에서도 눈금 값이 조금 다른 것이에요.</p>
+      <div style="overflow:auto"><table class="ttable rect" id="tRecTable"></table></div>
+    </div>
+    <div id="t-nicks" class="hidden"><div id="nickList"></div></div>
+  </div>
+</section>
+
+<footer class="copy" id="copy"></footer>
+
+<!-- ================= 모달들 ================= -->
+<div class="modal hidden" id="mConfirm"><div class="modal-box">
+  <h3>이대로 입장할까요?</h3>
+  <p id="confirmText" style="font-size:21px"></p>
+  <div class="notice warn">입장한 뒤에는 학번과 닉네임을 바꿀 수 없어요.</div>
+  <div class="modal-actions"><button class="btn" data-close type="button">다시 쓰기</button><button class="btn primary" id="confirmGo" type="button">네, 입장할게요</button></div>
+</div></div>
+
+<div class="modal hidden" id="mNick"><div class="modal-box">
+  <button class="modal-x" data-close type="button" aria-label="닫기">✕</button>
+  <h3>닉네임 변경 요청</h3>
+  <p style="color:var(--ink2)">선생님이 승인하면 닉네임이 바뀌어요. <b>실명은 쓰지 마세요.</b></p>
+  <div id="nickPending" class="notice info hidden"></div>
+  <div class="field"><label for="inNewNick">새 닉네임</label><div class="nickrow"><input id="inNewNick" maxlength="10" placeholder="2~10글자"><button class="btn dice" type="button" data-target="inNewNick"><svg viewBox="0 0 24 24" class="ico"><rect x="3" y="3" width="18" height="18" rx="5" fill="#fff" stroke="#7a5a12" stroke-width="2.2"/><circle cx="8.5" cy="8.5" r="1.7" fill="#7a5a12"/><circle cx="15.5" cy="15.5" r="1.7" fill="#7a5a12"/><circle cx="12" cy="12" r="1.7" fill="#7a5a12"/></svg> 랜덤</button></div></div>
+  <div id="nickErr" class="notice bad hidden"></div>
+  <div class="modal-actions"><button class="btn" data-close type="button">취소</button><button class="btn primary" id="nickSend" type="button">요청 보내기</button></div>
+</div></div>
+
+<div class="modal hidden" id="mTNick"><div class="modal-box">
+  <button class="modal-x" data-close type="button" aria-label="닫기">✕</button>
+  <h3>닉네임 바꾸기</h3>
+  <p id="tNickInfo" style="color:var(--ink2);font-size:20px"></p>
+  <div class="field"><label for="inTNick">새 닉네임</label><div class="nickrow"><input id="inTNick" maxlength="10" placeholder="2~10글자"><button class="btn dice" type="button" data-target="inTNick"><svg viewBox="0 0 24 24" class="ico"><rect x="3" y="3" width="18" height="18" rx="5" fill="#fff" stroke="#7a5a12" stroke-width="2.2"/><circle cx="8.5" cy="8.5" r="1.7" fill="#7a5a12"/><circle cx="15.5" cy="15.5" r="1.7" fill="#7a5a12"/><circle cx="12" cy="12" r="1.7" fill="#7a5a12"/></svg> 랜덤 닉네임</button></div>
+    <div class="help">랜덤 버튼을 누를 때마다 새 이름이 나와요. 마음에 들면 [바꾸기]를 누르세요.</div></div>
+  <div id="tNickErr" class="notice bad hidden"></div>
+  <div class="modal-actions"><button class="btn" data-close type="button">취소</button><button class="btn dark" id="tNickSave" type="button">바꾸기</button></div>
+</div></div>
+
+<div class="modal hidden" id="mTeacher"><div class="modal-box">
+  <button class="modal-x" data-close type="button" aria-label="닫기">✕</button>
+  <h3>교사 모드</h3>
+  <div class="field"><label for="inPw">교사 비밀번호</label><input id="inPw" type="password" autocomplete="new-password"></div>
+  <div id="pwErr" class="notice bad hidden"></div>
+  <div class="modal-actions"><button class="btn" data-close type="button">취소</button><button class="btn dark" id="pwGo" type="button">들어가기</button></div>
+</div></div>
+
+<div class="modal hidden" id="mAsk"><div class="modal-box">
+  <h3 id="askTitle">확인</h3>
+  <p id="askText" style="font-size:20px;white-space:pre-line"></p>
+  <div class="modal-actions"><button class="btn" id="askNo" type="button">취소</button><button class="btn primary" id="askYes" type="button">확인</button></div>
+</div></div>
+
+<div id="toast" role="status"></div>
+<script>
+'use strict';
+/* =====================================================================
+   기본 설정 · 도우미
+   ===================================================================== */
+const CFG = window.APP_CONFIG || {};
+const CLASS_COUNT = Number(CFG.CLASS_COUNT) || 7;
+const GRADE = Number(CFG.GRADE) || 1;
+const TABS = ['lab', 'part', 'life', 'quiz'];
+const $ = id => document.getElementById(id);
+const DPR = () => Math.min(2, window.devicePixelRatio || 1);
+function el(tag, attrs, ...kids){
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})){
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
+    else if (k.startsWith('on') && typeof v === 'function') e.addEventListener(k.slice(2), v);
+    else if (v === true) e.setAttribute(k, '');
+    else if (v !== false && v != null) e.setAttribute(k, v);
+  }
+  for (const c of kids.flat()){
+    if (c == null || c === false) continue;
+    e.append(c.nodeType ? c : document.createTextNode(String(c)));
+  }
+  return e;
+}
+let toastTimer = null;
+function toast(msg, ms){
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), ms || 2600);
+}
+function openModal(id){ $(id).classList.remove('hidden'); }
+function closeModal(id){ $(id).classList.add('hidden'); }
+document.querySelectorAll('.modal').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-close]')) m.classList.add('hidden'); });
+});
+// 화면 안 확인창 (브라우저 confirm 대신)
+function askConfirm(text, yes){
+  return new Promise(res => {
+    $('askText').textContent = text; $('askYes').textContent = yes || '확인';
+    const done = v => { $('mAsk').classList.add('hidden'); $('askYes').onclick = $('askNo').onclick = null; res(v); };
+    $('askYes').onclick = () => done(true); $('askNo').onclick = () => done(false);
+    $('mAsk').classList.remove('hidden'); setTimeout(() => $('askYes').focus(), 30);
+  });
+}
+function showMsg(id, text){ const b = $(id); if (!text){ b.classList.add('hidden'); return; } b.textContent = text; b.classList.remove('hidden'); }
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+/* 난수: 예측할 수 없는 암호학적 난수(crypto.getRandomValues)만 사용 */
+const RBUF = new Uint32Array(256); let RPOS = 256;
+function rand32(){ if (RPOS >= 256){ crypto.getRandomValues(RBUF); RPOS = 0; } return RBUF[RPOS++]; }
+const rand = () => rand32() / 4294967296;
+function randInt(n){ const lim = 4294967296 - 4294967296 % n; let v; do v = rand32(); while (v >= lim); return v % n; }   // 치우침 없이 0 ~ n-1
+const rnd = (a, b) => a + rand() * (b - a);
+
+$('copy').append(
+  el('div', {text:'이 가상실험(프로그램 코드, 디자인, 캐릭터·그림, 애니메이션, 문항과 설명 글)의 저작권은 제작자 혜민쌤에게 있으며, 허락 없이 복제·수정·배포·게시하거나 상업적으로 이용하는 것을 금지합니다.'}),
+  el('div', {text:'© ' + (CFG.YEAR || new Date().getFullYear()) + ' 혜민쌤의 가상실험실'}));
+
+const ERR = {
+  bad_sid: '학번을 다시 확인해 주세요. (예: ' + GRADE + '학년 6반 12번 → ' + GRADE + '0612)',
+  bad_nick: '닉네임은 2~10글자, 한글·영어·숫자만 쓸 수 있어요. (띄어쓰기·특수문자 X, 엄마·아빠 같은 가족 호칭과 정치인 이름도 안 돼요)',
+  other_nick: '이 학번은 다른 닉네임으로 이미 입장했어요. 처음에 쓴 닉네임을 입력하세요. 기억나지 않으면 선생님께 말씀드려요.',
+  nick_taken: '같은 반 친구가 이미 쓰고 있는 닉네임이에요. 버튼을 다시 눌러 다른 닉네임을 골라 주세요.',
+  same_nick: '지금 쓰는 닉네임과 같아요.',
+  order: '앞 단계를 먼저 마쳐 주세요.',
+  bad_key: '채점할 수 없는 문제예요. 화면을 새로고침해 주세요.',
+  expired: '시간이 지나 자동으로 나갔어요. 다시 들어와 주세요.',
+  many: '닉네임을 너무 여러 번 시도했어요. 10분 뒤에 다시 하거나 선생님께 말씀드려요.',
+  no_rec: '아홉 온도의 눈금을 모두 기록한 다음에 할 수 있어요.',
+  bad_rec: '측정값을 저장하지 못했어요. [실험 처음부터 다시 하기]를 누르고 다시 재 주세요.',
+  no_student: '학생 정보를 찾을 수 없어요. 다시 입장해 주세요.',
+  closed: '선생님이 이 활동을 닫았어요. 다시 열리면 저장할 수 있어요.',
+  wrong: '비밀번호가 맞지 않아요.',
+  locked: '비밀번호가 여러 번 틀려서 잠시(최대 10분) 동안 교사 모드에 들어갈 수 없어요.',
+  unset: '아직 교사 비밀번호가 설정되지 않았어요. setup.sql 맨 아래의 CHANGE_ME_1234 를 바꾼 뒤 다시 실행해 주세요.',
+  net: '서버에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 해 주세요.'
+};
+const errMsg = code => ERR[code] || ('문제가 생겼어요. (' + code + ')');
+
+const DEMO = CFG.DEMO === true;
+const configOk = DEMO || !!(CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY && !/여기에/.test(CFG.SUPABASE_URL + CFG.SUPABASE_ANON_KEY));
+
+async function rpc(fn, args){
+  if (DEMO) return demoRpc(fn, args || {});
+  const key = CFG.SUPABASE_ANON_KEY;
+  const h = { 'apikey': key, 'Content-Type': 'application/json' };
+  if (!String(key).startsWith('sb_')) h.Authorization = 'Bearer ' + key;
+  let r;
+  try {
+    r = await fetch(String(CFG.SUPABASE_URL).replace(/\/+$/, '') + '/rest/v1/rpc/' + fn, { method:'POST', headers:h, body:JSON.stringify(args || {}) });
+  } catch (e){ return { ok:false, err:'net' }; }
+  if (!r.ok) return { ok:false, err:'net' };
+  try { return await r.json(); } catch (e){ return { ok:false, err:'net' }; }
+}
+
+/* ---------- 상태 ---------- */
+const S = {
+  me: null,            // {sid, token}
+  nick: '', cls: 0, pending: null,
+  tabs: {},
+  progress: new Set(),
+  active: 'lab',
+  teacherPw: null,     // 교사 임시 출입증 (비밀번호가 아님, 화면을 닫으면 사라짐)
+  asTeacher: false,    // 교사가 수업 화면을 보는 중
+  pub: false,          // 로그인 없이 보는 중 (보기 전용)
+  tStuCls: 0
+};
+const LS_KEY = 'tvol_me_v1';
+/* 이 기기에 남은 기록은 마지막으로 쓴 날부터 14일이 지나면 자동으로 지움 */
+const KEEP_MS = 14 * 24 * 60 * 60 * 1000;
+function putLS(k, v){ try { localStorage.setItem(k, JSON.stringify(Object.assign({}, v, { t:Date.now() }))); } catch (e){} }
+function sweepLS(){
+  try { Object.keys(localStorage).filter(k => k.startsWith('tvol_') && !k.startsWith('tvol_demo')).forEach(k => {
+    let v = null; try { v = JSON.parse(localStorage.getItem(k)); } catch (e){}
+    if (!v || typeof v !== 'object') localStorage.removeItem(k);
+    else if (!(v.t > 0) || v.t > Date.now() + 86400000) putLS(k, v);      // 날짜가 없거나 이상하면 오늘부터 셈
+    else if (Date.now() - v.t > KEEP_MS) localStorage.removeItem(k);
+  }); } catch (e){}
+}
+sweepLS(); setInterval(sweepLS, 3600000);
+function clearMine(sid){ try { ['tvol_me_v1', 'tvol_lab_' + sid, 'tvol_life_' + sid].forEach(k => localStorage.removeItem(k)); } catch (e){} }
+function loadMe(){
+  try { const v = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
+    if (v && typeof v.sid === 'number' && /^[0-9a-f]{32}$/.test(v.token)) return v; } catch (e){}
+  return null;
+}
+function saveMe(v){ if (v) putLS(LS_KEY, { sid:v.sid, token:v.token }); else try { localStorage.removeItem(LS_KEY); } catch (e){} }
+function canSave(){ return !!S.me && !S.asTeacher && !S.pub; }
+
+/* ---------- 랜덤 닉네임: 놀림거리가 되지 않는 긍정적인 말 + 동물 (돼지·부엉이·코알라 제외) ---------- */
+const NICK_BAN = /(엄마|아빠|어머니|아버지|마더|파더|mother|father|mom|dad|김정은|정은|김정일|김일성|히틀러|윤석열|이재명|문재인|박근혜|트럼프)/i;
+const nickOk = n => /^[가-힣ㄱ-ㅎㅏ-ㅣA-Za-z0-9_]{2,10}$/.test(n) && !NICK_BAN.test(n);
+const NICK_ADJ = ['노래하는','춤추는','용감한','반짝이는','씩씩한','슬기로운','날쌘','신나는','똑똑한','친절한','행복한','빛나는',
+  '탐구하는','꿈꾸는','힘찬','멋진','상냥한','발명하는','별보는','책읽는','달리는','날아가는','실험하는','웃음짓는','용기있는','지혜로운','다정한','당당한'];
+const NICK_ANI = ['기린','펭귄','수달','고래','돌고래','판다','여우','사슴','토끼','다람쥐','독수리','해달','알파카',
+  '고양이','강아지','사자','호랑이','치타','앵무새','거북이','해마','비버','라쿤','북극곰','표범','물개','두루미','고슴도치','카멜레온'];
+function randomNick(){
+  for (let i = 0; i < 30; i++){
+    const n = NICK_ADJ[randInt(NICK_ADJ.length)] + NICK_ANI[randInt(NICK_ANI.length)];
+    if (n.length <= 10 && nickOk(n)) return n;
+  }
+  return '용감한기린';
+}
+document.querySelectorAll('.btn.dice').forEach(b => b.addEventListener('click', () => {
+  const inp = $(b.dataset.target); inp.value = randomNick(); inp.dispatchEvent(new Event('input'));
+}));
+/* 채점은 서버가 함. 정답은 이 파일에 들어 있지 않고, 맞힌 문제의 정답과 설명만 서버가 보내 줌 */
+S.ans = {};
+async function answer(key, item, val){
+  const r = await rpc('tvol_answer', { p_sid: canSave() ? S.me.sid : null, p_token: canSave() ? S.me.token : null, p_key:key, p_item:item, p_ans:String(val), p_pw: S.asTeacher ? S.teacherPw : null });
+  if (!r.ok){ toast(r.err === 'early' ? '조금 더 관찰하고 답해 주세요. (' + (r.wait || 1) + '초 뒤에 다시)' : errMsg(r.err)); return null; }
+  if (r.right) S.ans[key + '.' + item] = { a:String(val), msg:r.msg };
+  if (r.done) S.progress.add(key);
+  return r;
+}
+async function loadAnswers(){
+  if (!canSave()) return; const r = await rpc('tvol_my_answers', { p_sid:S.me.sid, p_token:S.me.token });
+  if (r.ok) (r.list || []).forEach(x => { S.ans[x.k + '.' + x.item] = { a:x.ans, msg:x.msg }; });
+  progressChanged();
+}
+
+/* =====================================================================
+   입장
+   ===================================================================== */
+$('sidHelp').textContent = GRADE + '학년 6반 12번 → ' + GRADE + '0612';
+if (!configOk) $('cfgError').classList.remove('hidden');
+let pendingEntry = null;
+$('entryForm').addEventListener('submit', e => {
+  e.preventDefault();
+  showMsg('entryErr', '');
+  if (!configOk){ showMsg('entryErr', '설정 파일이 아직 준비되지 않았어요. 선생님께 알려 주세요.'); return; }
+  const sidTxt = $('inSid').value.trim(), nick = $('inNick').value.trim();
+  if (!/^\d{5}$/.test(sidTxt)){ showMsg('entryErr', '학번은 숫자 5자리로 써 주세요. (예: ' + GRADE + '0612)'); return; }
+  const sid = Number(sidTxt), g = Math.floor(sid / 10000), c = Math.floor(sid / 100) % 100, n = sid % 100;
+  if (g !== GRADE || c < 1 || c > CLASS_COUNT || n < 1 || n > 40){ showMsg('entryErr', errMsg('bad_sid')); return; }
+  if (!nickOk(nick)){ showMsg('entryErr', errMsg('bad_nick')); return; }
+  pendingEntry = { sid, nick };
+  $('confirmText').textContent = '';
+  $('confirmText').append(GRADE + '학년 ' + c + '반 ' + n + '번 (', el('b', {text:sidTxt}), ')', el('br'), '닉네임: ', el('b', {text:nick}));
+  openModal('mConfirm');
+});
+$('confirmGo').addEventListener('click', async () => {
+  if (!pendingEntry) return;
+  const btn = $('confirmGo'); btn.disabled = true;
+  const r = await rpc('tvol_enter', { p_sid: pendingEntry.sid, p_nick: pendingEntry.nick });
+  btn.disabled = false; closeModal('mConfirm');
+  if (!r.ok){ showMsg('entryErr', errMsg(r.err)); return; }
+  S.me = { sid: r.sid, token: r.token }; saveMe(S.me);
+  S.nick = r.nick; S.cls = r.cls;
+  startStudent();
+});
+
+/* =====================================================================
+   화면 전환 · 상태 동기화
+   ===================================================================== */
+let pollTimer = null;
+function showScreen(name){
+  $('entry').classList.toggle('hidden', name !== 'entry');
+  $('main').classList.toggle('hidden', name !== 'main');
+  $('teacher').classList.toggle('hidden', name !== 'teacher');
+}
+async function startStudent(){
+  S.asTeacher = false;
+  showScreen('main');
+  if (S.me) saveMe(S.me);
+  updateHeader(); labLoad(); lifeLoad();
+  await refreshState(); await loadAnswers();
+  clearInterval(pollTimer);
+  pollTimer = setInterval(refreshState, 5000);
+  selectTab(firstOpenTab() || 'lab');
+}
+function progressChanged(){ labRender(); PART_MB.render(); LIFE_MB.render(); QUIZ_MB.render(); lifeDone(); }
+async function refreshState(){
+  if (S.pub){
+    const r = await rpc('tvol_public_status', {});
+    if (!r.ok) return;
+    if (!r.pub){ clearInterval(pollTimer); toast('로그인 없이 보기가 끝났어요. 입장해 주세요.'); setTimeout(() => location.reload(), 1500); return; }
+    S.tabs = r.tabs || {}; updateTabLocks();
+    if (!tabOpen(S.active)){ toast('선생님이 이 활동의 보기를 닫았어요.'); selectTab(firstOpenTab() || 'lab'); }
+    return;
+  }
+  if (S.asTeacher){
+    const r = await rpc('tvol_t_overview', { p_pw:S.teacherPw });
+    if (r.ok){ S.tabs = r.tabs; T.data = r; updateTabLocks(); } else if (r.err === 'expired'){ toast(errMsg('expired')); teacherLogout(); }
+    return;
+  }
+  if (!S.me) return;
+  const r = await rpc('tvol_state', { p_sid:S.me.sid, p_token:S.me.token });
+  if (!r.ok){
+    if (r.err === 'no_student' || r.err === 'expired'){
+      clearInterval(pollTimer); if (r.err === 'no_student') clearMine(S.me.sid); saveMe(null); S.me = null; showScreen('entry');
+      showMsg('entryErr', r.err === 'expired' ? '오랫동안 쓰지 않아 자동으로 나갔어요. 처음에 쓴 닉네임으로 다시 입장해 주세요. 기록은 그대로 있어요.' : '학생 기록이 초기화되었어요. 다시 입장해 주세요.');
+    }
+    return;
+  }
+  S.nick = r.nick; S.cls = r.cls; S.pending = r.pending_nick;
+  S.tabs = r.tabs; recLoad(r.rec);
+  const before = S.progress.size;
+  (r.progress || []).forEach(k => S.progress.add(k));
+  updateHeader(); updateTabLocks();
+  if (S.progress.size !== before) progressChanged();
+}
+function firstOpenTab(){ return TABS.find(t => tabOpen(t)); }
+function updateHeader(){
+  const b = $('meBadge');
+  $('loginBtn').classList.toggle('hidden', !S.pub);
+  if (S.pub){ b.textContent = '보기 전용'; b.classList.remove('teacher'); $('nickReqBtn').classList.add('hidden'); $('teacherBtn').textContent = '교사 모드'; return; }
+  if (S.asTeacher){ b.textContent = '교사 화면'; b.classList.add('teacher'); $('nickReqBtn').classList.add('hidden'); $('teacherBtn').textContent = '교사 메뉴'; }
+  else { b.textContent = GRADE + '학년 ' + S.cls + '반 · ' + S.nick; b.classList.remove('teacher'); $('nickReqBtn').classList.remove('hidden'); $('teacherBtn').textContent = '교사 모드'; }
+}
+function rawOpen(t){
+  if (S.pub) return !!S.tabs[t];   // 로그인 없이 보기: 서버가 pub_ 스위치만 보내 줌
+  return !!S.tabs[t];
+}
+function tabOpen(t){ return S.asTeacher || rawOpen(t); }
+function updateTabLocks(){
+  document.querySelectorAll('.tabbtn').forEach(b => {
+    const t = b.dataset.tab, open = rawOpen(t);
+    b.classList.toggle('hidden', S.pub && !open);
+    b.classList.toggle('locked', !open && !S.asTeacher);
+    b.querySelector('.lock').classList.toggle('hidden', open);
+    b.title = open ? '' : (S.asTeacher ? '학생에게는 닫혀 있어요' : '선생님이 아직 열지 않았어요');
+  });
+  showPane();
+}
+document.querySelectorAll('.tabbtn').forEach(b => b.addEventListener('click', () => {
+  if (!tabOpen(b.dataset.tab)) toast('선생님이 아직 열지 않은 활동이에요.');
+  selectTab(b.dataset.tab);
+}));
+function selectTab(t){
+  const changed = S.active !== t;
+  S.active = t;
+  document.querySelectorAll('.tabbtn').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+  showPane();
+  if (changed) window.scrollTo(0, 0);
+}
+let lastPane = '';
+function showPane(){
+  const t = S.active, open = tabOpen(t);
+  TABS.forEach(x => $('pane-' + x).classList.toggle('hidden', !(x === t && open)));
+  $('lockedPane').classList.toggle('hidden', open);
+  const key = t + open;
+  if (key !== lastPane){ lastPane = key; stopAllHolds(); }
+  if (open && t === 'lab') resizeCanvas(labCv, 1000, 680);
+  if (open && t === 'part') resizeCanvas(partCv, 1000, 620);
+  if (open && t === 'life') lifeSize();
+}
+
+/* ---------- 닉네임 변경 요청 ---------- */
+$('nickReqBtn').addEventListener('click', () => {
+  $('inNewNick').value = ''; showMsg('nickErr', '');
+  showMsg('nickPending', S.pending ? '지금 "' + S.pending + '"(으)로 바꿔 달라고 요청한 상태예요. 선생님 승인을 기다리는 중이에요.' : '');
+  openModal('mNick');
+});
+$('nickSend').addEventListener('click', async () => {
+  const v = $('inNewNick').value.trim();
+  if (!nickOk(v)){ showMsg('nickErr', errMsg('bad_nick')); return; }
+  const r = await rpc('tvol_request_nick', { p_sid:S.me.sid, p_token:S.me.token, p_new:v });
+  if (!r.ok){ showMsg('nickErr', errMsg(r.err)); return; }
+  S.pending = v; closeModal('mNick'); toast('요청을 보냈어요. 선생님이 승인하면 바뀌어요.');
+});
+
+/* =====================================================================
+   공통: 캔버스 · 누르고 있는 버튼 · 미션 상자
+   ===================================================================== */
+function resizeCanvas(cv, w, h){
+  const d = DPR();
+  if (cv.width !== w * d){ cv.width = w * d; cv.height = h * d; }
+  cv.getContext('2d').setTransform(d, 0, 0, d, 0, 0);
+}
+function rr(ctx, x, y, w, h, r){
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+function arrow(ctx, x1, y1, x2, y2, color, w){
+  color = COZY[color] || color;
+  const a = Math.atan2(y2 - y1, x2 - x1), L = Math.hypot(x2 - x1, y2 - y1), hl = Math.min(w * 3.2, L * 0.6);
+  ctx.save(); ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = w; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - Math.cos(a) * hl * 0.8, y2 - Math.sin(a) * hl * 0.8); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - Math.cos(a - 0.45) * hl, y2 - Math.sin(a - 0.45) * hl);
+  ctx.lineTo(x2 - Math.cos(a + 0.45) * hl, y2 - Math.sin(a + 0.45) * hl); ctx.closePath(); ctx.fill();
+  ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(1.5, w * 0.3); ctx.strokeStyle = 'rgba(74,58,42,.55)'; ctx.stroke();
+  ctx.restore();
+}
+function label(ctx, x, y, text, color, size, align){
+  color = COZY[color] || color;
+  ctx.save(); ctx.font = (size || 22) + 'px Jua, "Gowun Dodum", sans-serif'; ctx.textAlign = align || 'center'; ctx.textBaseline = 'middle';
+  ctx.lineWidth = 7; ctx.strokeStyle = 'rgba(255,250,234,.95)'; ctx.lineJoin = 'round'; ctx.strokeText(text, x, y);
+  ctx.fillStyle = color || '#4a3a2a'; ctx.fillText(text, x, y); ctx.restore();
+}
+function ball(ctx, x, y, r, c1, c2){
+  // 손그림 느낌: 납작한 색 + 진한 테두리 + 작은 반사점
+  const bead = c1 === '#ffffff';
+  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fillStyle = bead ? '#ece6d8' : '#62b8e0'; ctx.fill();
+  ctx.lineWidth = Math.max(1.6, r * 0.24); ctx.strokeStyle = bead ? '#7a6a55' : '#2f6f94'; ctx.stroke();
+  ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.beginPath(); ctx.arc(x - r * 0.35, y - r * 0.38, r * 0.26, 0, Math.PI * 2); ctx.fill();
+}
+const COZY = { '#1b2340':'#4a3a2a', '#46506e':'#7a6247', '#1f63d6':'#2f6f94', '#2563eb':'#2f7fb0', '#d6334a':'#bf4441', '#b45309':'#9b6634',
+  '#159957':'#4c9435', '#4a2fcf':'#9b6634', '#8a4a1c':'#7a4a22', '#8a5a00':'#7a5a12', '#e5484d':'#e9615d' };
+function segInit(id, cb){
+  const box = $(id);
+  box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    box.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    cb(b.dataset.v);
+  }));
+}
+function setSeg(id, v){ $(id).querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === String(v))); }
+function toggleInit(id, cb){
+  const t = $(id);
+  const flip = () => { const on = !t.classList.contains('on'); t.classList.toggle('on', on); t.setAttribute('aria-checked', on ? 'true' : 'false'); cb(on); };
+  t.addEventListener('click', flip);
+  t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); flip(); } });
+}
+function setToggle(id, on){ const t = $(id); t.classList.toggle('on', on); t.setAttribute('aria-checked', on ? 'true' : 'false'); }
+
+// 누르고 있는 동안 동작하는 버튼 (손을 떼거나 화면을 벗어나면 멈춤)
+const HOLDS = [];
+function holdInit(btn, onChange){
+  const h = { btn, on:false, set(v){ if (h.on === v) return; h.on = v; btn.classList.toggle('on', v); onChange(v); } };
+  btn.addEventListener('pointerdown', e => { e.preventDefault(); try { btn.setPointerCapture(e.pointerId); } catch (_){} h.set(true); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => btn.addEventListener(ev, () => h.set(false)));
+  btn.addEventListener('contextmenu', e => e.preventDefault());
+  btn.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat){ e.preventDefault(); h.set(true); } });
+  btn.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') h.set(false); });
+  btn.addEventListener('blur', () => h.set(false));
+  HOLDS.push(h); return h;
+}
+function stopAllHolds(){ HOLDS.forEach(h => h.set(false)); }
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopAllHolds(); });
+
+/* 미션 상자: 실험을 하면 질문이 나타나고, 맞히면 기록됨 */
+function MissionBox(o){
+  // o: {box, title, missions:[{key,title,how,checks:()=>[[bool,label]], qs|blanks}], doneEl:()=>Element}
+  const MS = {}; let openKey = null, autoOpen = true;
+  const done = m => S.progress.has(m.key) || (MS[m.key] && MS[m.key].done);
+  const ready = m => !m.checks || m.checks().every(c => c[0]);
+  function finish(m){ MS[m.key].done = true; S.progress.add(m.key); if (o.onDone) o.onDone(); autoOpen = !o.stay; render(); }
+  function questionUI(m, q, qi){
+    const st = MS[m.key] = MS[m.key] || { picks:{}, done:false };
+    const isDone = done(m), pick = st.picks[qi], key = S.ans[m.key + '.' + qi];
+    const box = el('div');
+    box.append(el('div', { class:'q', text:q.q }));
+    const opts = el('div', { class:'opts' });
+    q.opts.forEach((txt, oi) => {
+      const solved = isDone || !!key;
+      let cls = 'opt'; if (key && String(oi) === key.a) cls += ' right'; else if (!solved && pick === oi) cls += ' wrong';
+      opts.append(el('button', { class:cls, type:'button', disabled: solved, onclick:async () => {
+        if (st.busy) return; st.busy = true; const r = await answer(m.key, String(qi), oi); st.busy = false; if (!r) return;
+        st.picks[qi] = oi;
+        if (canSave() ? r.done : m.qs.every((qq, i) => S.ans[m.key + '.' + i])) finish(m); else render();
+      } }, txt));
+    });
+    box.append(opts);
+    if (key) box.append(el('div', { class:'fb ok', text:key.msg }));
+    else if (isDone) box.append(el('div', { class:'fb ok', text:'완료한 문제예요.' }));
+    else if (pick != null) box.append(el('div', { class:'fb no', text:q.no }));
+    return box;
+  }
+  function fillUI(m){
+    const st = MS[m.key] = MS[m.key] || { picks:{}, done:false };
+    const isDone = done(m), key = S.ans[m.key + '.b'];
+    const sent = el('div', { class:'fill-sent' });
+    m.blanks.forEach((bl, i) => {
+      const s = el('select', { disabled: isDone }, el('option', { value:'', text:'고르기' }), bl.opts.map((t, oi) => el('option', { value:String(oi), text:t })));
+      if (key) s.value = key.a.split(',')[i]; else if (st.picks[i] != null) s.value = String(st.picks[i]);
+      s.addEventListener('change', () => { st.picks[i] = s.value === '' ? null : Number(s.value); });
+      if (m.rows) sent.append(el('div', { class:'fill-row' }, el('span', { text:bl.pre }), s)); else sent.append(bl.pre, s, bl.post || '');
+    });
+    const box = el('div', {}, sent);
+    if (!isDone) box.append(el('button', { class:'btn primary small', type:'button', style:'margin-top:8px', onclick:async () => {
+      if (m.blanks.some((bl, i) => st.picks[i] == null)){ toast('빈칸을 모두 골라 주세요.'); return; }
+      if (st.busy) return; st.busy = true; const r = await answer(m.key, 'b', m.blanks.map((bl, i) => st.picks[i]).join(',')); st.busy = false; if (!r) return;
+      st.tried = true; if (r.right) finish(m); else render();
+    } }, '확인하기'));
+    if (isDone) box.append(el('div', { class:'fb ok', text: key ? key.msg : '완료한 문제예요.' }));
+    else if (st.tried) box.append(el('div', { class:'fb no', text:m.no }));
+    return box;
+  }
+  function render(){
+    const box = $(o.box); if (!box) return;
+    const cur = o.missions.find(m => !done(m));
+    if (autoOpen || !openKey) openKey = cur ? cur.key : o.missions[o.missions.length - 1].key;
+    box.textContent = '';
+    const row = el('div', { class:'mstep-row' });
+    o.missions.forEach(m => row.append(el('button', { class:'mstep' + (done(m) ? ' done' : '') + (openKey === m.key ? ' on' : ''), type:'button',
+      onclick:() => { autoOpen = false; openKey = m.key; render(); if (o.onPick) o.onPick(m); } }, (done(m) ? '' : '') + m.title)));
+    const n = o.missions.filter(done).length;
+    box.append(el('div', { class:'mtop-h' }, el('h3', { text:'' + o.title + ' (' + n + '/' + o.missions.length + ')' }), row));
+    const m = o.missions.find(x => x.key === openKey);
+    const left = el('div', {}, el('div', { class:'how', text:m.how }));
+    if (m.checks) m.checks().forEach(c => left.append(el('div', { class:'chk' + (c[0] ? ' yes' : '') }, c[0] ? '●' : '○', ' ' + c[1])));
+    const right = el('div');
+    if (!(ready(m) || done(m))) right.append(el('div', { class:'fb wait', text:m.wait || '실험을 해 보면 여기에 질문이 나타나요.' }));
+    else if (m.blanks) right.append(fillUI(m));
+    else if (m.custom) right.append(m.custom());
+    else m.qs.forEach((q, qi) => right.append(questionUI(m, q, qi)));
+    box.append(el('div', { class:'mbody' }, left, right));
+    if (m.after) box.append(m.after());
+    if (o.missions.every(done) && o.doneEl) box.append(o.doneEl());
+  }
+  // 실험 조건이 막 갖춰졌을 때만 다시 그림 (매 프레임 그리지 않음)
+  let sig = '';
+  function poll(){
+    const s = o.missions.map(m => done(m) ? 'D' : (m.checks ? m.checks().map(c => (c[0] ? 1 : 0) + c[1]).join('') : '')).join('|');
+    if (s !== sig){ sig = s; render(); }
+  }
+  function open(key){ autoOpen = false; openKey = key; render(); }
+  return { render, poll, done, open, current:() => openKey };
+}
+
+/* =====================================================================
+   체험용 모드 (config.js 에 DEMO: true): 서버 없이 이 브라우저 안에서만 동작
+   ===================================================================== */
+const DEMO_KEY = 'tvol_demo_v1', DEMO_PW = '1234', DEMO_BAN = NICK_BAN;
+const hex32 = () => Array.from({ length:32 }, () => '0123456789abcdef'[randInt(16)]).join('');
+function demoSeed(){
+  const rec = o => [50, 48, 46, 44, 42, 40, 38, 36, 34].map(t => Math.round(((t - 19) * (2 + o) / 31 + rnd(-0.016, 0.016)) * 100) / 100);
+  const st = (sid, nick, prog, r) => ({ sid, nick, token:hex32(), pending_nick:null, progress:prog, rec:r || null });
+  const all = [['lab', 3], ['part', 3], ['life', 5], ['quiz', 3]].flatMap(([k, n]) => Array.from({ length:n }, (_, i) => k + (i + 1)));
+  return {
+    settings:{ lab:true, part:true, life:true, quiz:true, pub_lab:false, pub_part:false, pub_life:false, pub_quiz:false },
+    students:[st(10603, '반짝이는여우', all.slice(0, 6), rec(0.1)), st(10605, '춤추는고래', all.slice(0, 3), rec(-0.12)), st(10608, '달리는치타', ['lab1', 'lab2'], rec(0.02)), st(10205, '슬기로운수달', ['lab1']), st(10402, '힘찬펭귄', all, rec(-0.05))]
+  };
+}
+let DEMO_DB = null;
+function demoLoad(){
+  if (DEMO_DB) return DEMO_DB;
+  try { DEMO_DB = JSON.parse(localStorage.getItem(DEMO_KEY) || 'null'); } catch (e){ DEMO_DB = null; }
+  if (!DEMO_DB || !DEMO_DB.settings) DEMO_DB = demoSeed();
+  return DEMO_DB;
+}
+function demoSave(){ try { localStorage.setItem(DEMO_KEY, JSON.stringify(DEMO_DB)); } catch (e){} }
+function demoReset(){ DEMO_DB = demoSeed(); demoSave(); try { Object.keys(localStorage).filter(k => k.startsWith('tvol_') && k !== DEMO_KEY).forEach(k => localStorage.removeItem(k)); } catch (e){} location.reload(); }
+async function demoRpc(fn, a){
+  await new Promise(r => setTimeout(r, 60));
+  const db = demoLoad(), ok = o => Object.assign({ ok:true }, o), no = err => ({ ok:false, err }), cls = sid => Math.floor(sid / 100) % 100;
+  const me = () => db.students.find(s => s.sid === a.p_sid && s.token === a.p_token), teacher = () => a.p_pw === DEMO_PW;
+  const taken = (sid, n) => db.students.some(x => x.sid !== sid && cls(x.sid) === cls(sid) && [x.nick, x.pending_nick || ''].some(y => y.toLowerCase() === n.toLowerCase()));
+  const Q = CFG.DEMO_ANS || [];
+  switch (fn){
+    case 'tvol_enter': {
+      const sid = a.p_sid, n = String(a.p_nick || '').trim(), c = cls(sid), num = sid % 100;
+      if (Math.floor(sid / 10000) !== GRADE || c < 1 || c > CLASS_COUNT || num < 1 || num > 40) return no('bad_sid'); if (!nickOk(n)) return no('bad_nick');
+      const s = db.students.find(x => x.sid === sid);
+      if (s) return s.nick.toLowerCase() !== n.toLowerCase() ? no('other_nick') : ok({ sid, token:s.token, nick:s.nick, cls:c });
+      if (taken(sid, n)) return no('nick_taken');
+      const t = hex32(); db.students.push({ sid, nick:n, token:t, pending_nick:null, progress:[], rec:null }); demoSave(); return ok({ sid, token:t, nick:n, cls:c });
+    }
+    case 'tvol_state': { const s = me(); return s ? ok({ nick:s.nick, cls:cls(s.sid), pending_nick:s.pending_nick, rec:s.rec || null, tabs:Object.assign({}, db.settings), progress:s.progress.slice() }) : no('no_student'); }
+    case 'tvol_answer': { const x = Q.find(q => q[0] === a.p_key && q[1] === a.p_item); if (!x) return no('bad_key'); const right = x[2] === a.p_ans, msg = right ? x[3] : null;
+      if (a.p_sid == null) return ok({ right, msg, done:false }); const s = me(); if (!s) return no('no_student'); const tab = a.p_key.slice(0, -1), n = +a.p_key.slice(-1); if (!db.settings[tab]) return no('closed');
+      if (tab !== 'life' && n > 1 && !s.progress.includes(tab + (n - 1))) return no('order'); if (a.p_key === 'lab2' && !s.rec) return no('no_rec');
+      s.right = s.right || []; const id = a.p_key + '.' + a.p_item; if (right){ if (!s.right.includes(id)) s.right.push(id); } else s.wrong = (s.wrong || 0) + 1;
+      const done = Q.filter(q => q[0] === a.p_key).every(q => s.right.includes(q[0] + '.' + q[1])); if (done && !s.progress.includes(a.p_key)) s.progress.push(a.p_key); demoSave(); return ok({ right, msg, done }); }
+    case 'tvol_my_answers': { const s = me(); return s ? ok({ list:Q.filter(q => (s.right || []).includes(q[0] + '.' + q[1]) || s.progress.includes(q[0])).map(q => ({ k:q[0], item:q[1], ans:q[2], msg:q[3] })) }) : no('no_student'); }
+    case 'tvol_save_rec': { const s = me(); if (!s) return no('no_student'); if (!s.progress.includes('lab1')) return no('order'); s.rec = a.p_vals; demoSave(); return ok(); }
+    case 'tvol_class_recs': { const s = me(); if (!s) return no('no_student'); if (!s.rec) return no('no_rec'); return ok({ list:db.students.filter(x => x.sid !== s.sid && cls(x.sid) === cls(s.sid) && x.rec).map(x => x.rec) }); }
+    case 'tvol_request_nick': { const s = me(); if (!s) return no('no_student'); const v = String(a.p_new || '').trim(); if (!nickOk(v)) return no('bad_nick'); if (v.toLowerCase() === s.nick.toLowerCase()) return no('same_nick'); if (taken(s.sid, v)) return no('nick_taken'); s.pending_nick = v; demoSave(); return ok(); }
+    case 'tvol_public_status': { const t = {}; TABS.forEach(k => t[k] = !!db.settings['pub_' + k]); return ok({ pub:Object.values(t).some(Boolean), tabs:t }); }
+    case 'tvol_t_login': return teacher() ? ok({ key:DEMO_PW }) : no('wrong');
+    case 'tvol_t_logout': return ok();
+  }
+  if (!teacher()) return no('expired');
+  switch (fn){
+    case 'tvol_t_overview': return ok({ tabs:Object.assign({}, db.settings), students:db.students.slice().sort((x, y) => x.sid - y.sid).map(s => ({ sid:s.sid, nick:s.nick, cls:cls(s.sid), pending_nick:s.pending_nick, rec:s.rec || null, wrong:s.wrong || 0, mins:null, progress:s.progress.slice() })) });
+    case 'tvol_t_set_tab': if (!(a.p_tab in db.settings)) return no('bad_tab'); db.settings[a.p_tab] = !!a.p_open; demoSave(); return ok({ tabs:Object.assign({}, db.settings) });
+    case 'tvol_t_nick': { const s = db.students.find(x => x.sid === a.p_sid); if (!s) return no('no_student'); if (a.p_action === 'reject'){ s.pending_nick = null; demoSave(); return ok(); }
+      const v = String((a.p_action === 'approve' ? s.pending_nick : a.p_new) || '').trim(); if (!nickOk(v)) return no('bad_nick'); if (taken(s.sid, v)) return no('nick_taken'); s.nick = v; s.pending_nick = null; demoSave(); return ok(); }
+    case 'tvol_t_delete_student': db.students = db.students.filter(s => s.sid !== a.p_sid); demoSave(); return ok();
+  }
+  return no('net');
+}
+if (DEMO){
+  ['demoBar2'].forEach(id => {
+    const b = $(id); b.classList.remove('hidden');
+    b.append('체험용 화면이에요. 기록은 이 브라우저에만 저장돼요. 교사 모드 비밀번호는 1234예요. ',
+      el('button', { class:'btn small', type:'button', style:'min-height:34px;margin-left:6px', onclick:async () => { if (await askConfirm('체험 기록을 모두 지우고 처음 상태로 되돌릴까요?', '되돌리기')) demoReset(); } }, '처음 상태로'));
+  });
+}
+
+/* =====================================================================
+   탭 1: 온도에 따른 기체의 부피 (교과서 208~209쪽)
+   ===================================================================== */
+const INK = '#4a3a2a';
+function fillStroke(ctx, f, w){ if (f){ ctx.fillStyle = f; ctx.fill(); } ctx.strokeStyle = INK; ctx.lineWidth = w || 4; ctx.lineJoin = 'round'; ctx.stroke(); }
+function plain(ctx, x, y, t, c, s, al){ ctx.font = s + 'px Jua, "Gowun Dodum", sans-serif'; ctx.textAlign = al || 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = c || INK; ctx.fillText(t, x, y); }
+function setText(id, t){ const e = $(id); if (e.textContent !== t) e.textContent = t; }
+function line(ctx, pts, c, w){ ctx.strokeStyle = c || INK; ctx.lineWidth = w || 4; ctx.lineCap = ctx.lineJoin = 'round'; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); }
+function scene(ctx, H, floor, wall){
+  ctx.fillStyle = wall || '#e2f2ee'; ctx.fillRect(0, 0, 1000, H);
+  ctx.fillStyle = '#d9a86c'; ctx.fillRect(0, floor, 1000, H - floor); ctx.fillStyle = INK; ctx.fillRect(0, floor, 1000, 4);
+  ctx.strokeStyle = '#c08d52'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+  [[60, 24], [300, 40], [620, 26], [860, 38]].forEach(([x, d]) => { if (floor + d < H){ ctx.beginPath(); ctx.moveTo(x, floor + d); ctx.lineTo(x + 90, floor + d); ctx.stroke(); } });
+}
+/* 온도 → 색 (차가우면 파랑, 뜨거우면 붉은색) */
+function heatCol(q, al){ q = clamp(q, 0, 1); const a = [126, 190, 226], b = [240, 150, 120]; return 'rgba(' + a.map((v, i) => Math.round(v + (b[i] - v) * q)).join(',') + ',' + (al == null ? 1 : al) + ')'; }
+function steam(ctx, x, y, t, k){ if (k <= 0.02) return; ctx.save(); ctx.globalAlpha = k; [-34, 0, 34].forEach((d, i) => { const p = (t * 0.4 + i * 0.33) % 1; ctx.globalAlpha = k * Math.sin(p * Math.PI) * 0.8; ctx.strokeStyle = '#a58f73'; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); const yy = y - p * 44; ctx.moveTo(x + d, yy); ctx.bezierCurveTo(x + d + 14, yy - 12, x + d - 14, yy - 24, x + d, yy - 38); ctx.stroke(); }); ctx.restore(); }
+
+const labCv = $('labCanvas'), lctx = labCv.getContext('2d');
+const TEMPS = [50, 48, 46, 44, 42, 40, 38, 36, 34];
+const ROOM = 19, SLOPE = 2 / 31;       // 실온에서 눈금 0, 50 ℃에서 약 2.00 mL
+const mkRun = () => ({ off:rnd(-0.14, 0.14), n:TEMPS.map(() => rnd(-0.016, 0.016)) });
+const labNew = () => ({ on:false, lv:0, tt:60, tw:60, tg:ROOM, rec:{}, run:mkRun(), hot:false, msg:'', msgT:0, pour:0, pourHot:false, t:0 });
+const LAB = labNew();
+const recN = () => TEMPS.filter(t => LAB.rec[t] != null).length;
+function readAt(T){   // 색소 아랫부분의 피펫 눈금 (mL). 실험마다 조금씩 다름
+  const i = TEMPS.indexOf(Math.round(T)), near = i >= 0 ? Math.max(0, 1 - Math.abs(T - TEMPS[i]) * 2) : 0;
+  return Math.max(0, (T - ROOM) * SLOPE + LAB.run.off * clamp((T - ROOM) / 31, 0, 1) + (i >= 0 ? LAB.run.n[i] * near : 0));
+}
+const labSettled = () => LAB.on && Math.abs(LAB.tg - LAB.tt) < 0.12;
+function labSay(m){ LAB.msg = m; LAB.msgT = 4; }
+$('labIn').addEventListener('click', () => { if (LAB.on) return; LAB.on = true; LAB.pour = 1.3; LAB.pourHot = true; labSay('뜨거운 물을 부었어요. 유리병 속 기체가 데워지면서 색소가 올라가요!'); labRender(); });
+function needWater(){ if (!LAB.on) toast('먼저 [약 60 ℃ 물 붓기]를 눌러요.'); return !LAB.on; }
+$('labCool').addEventListener('click', () => {
+  if (needWater()) return;
+  if (LAB.tt <= 34){ toast('34 ℃까지 모두 식혔어요.'); return; }
+  LAB.tt = LAB.tt > 50 ? 50 : LAB.tt - 2; LAB.pour = 0.7; LAB.pourHot = false; labRender();
+});
+$('labHeat').addEventListener('click', () => {
+  if (needWater()) return;
+  if (LAB.tt >= 60){ toast('60 ℃보다 더 데우지 않아요.'); return; }
+  LAB.tt = LAB.tt >= 50 ? 60 : LAB.tt + 2; LAB.pour = 0.7; LAB.pourHot = true; if (recN() === 9 && LAB.tt >= 40) LAB.hot = true; labRender();
+});
+$('labRec').addEventListener('click', () => {
+  if (needWater()) return;
+  if (LAB.tt > 50){ toast('물을 50 ℃까지 식힌 다음부터 기록해요.'); return; }
+  if (!labSettled()){ toast('유리병 속 기체와 물의 온도가 같아질 때까지 잠깐 기다려요.'); return; }
+  if (LAB.rec[LAB.tt] != null){ toast(LAB.tt + ' ℃는 이미 기록했어요.'); return; }
+  const v = Math.round(readAt(LAB.tt) * 100) / 100; LAB.rec[LAB.tt] = v; labSay(LAB.tt + ' ℃일 때 눈금 ' + v.toFixed(2) + ' mL를 기록했어요.'); labRender();
+});
+$('labReset').addEventListener('click', () => { Object.assign(LAB, labNew()); REC.tried = 0; labRender(); });
+
+/* 아홉 온도를 다 재면 서버에 저장 → 우리 반 그래프 비교에 씀 (화면에는 학번과 닉네임이 나오지 않음) */
+const REC = { mine:null, list:[], show:false, busy:false, tried:0 };
+function recLoad(r){ if (r && !REC.mine){ REC.mine = r; labRender(); } }
+async function recSync(){
+  if (!canSave() || REC.mine || REC.busy || recN() < 9 || !S.progress.has('lab1') || Date.now() - REC.tried < 3000) return;
+  REC.busy = true; REC.tried = Date.now();
+  const v = TEMPS.map(t => LAB.rec[t]), r = await rpc('tvol_save_rec', { p_sid:S.me.sid, p_token:S.me.token, p_vals:v });
+  REC.busy = false; if (r.ok){ REC.mine = v; labRender(); } else if (r.err === 'bad_rec'){ toast(errMsg('bad_rec')); REC.tried = Date.now() + 60000; }
+}
+setInterval(recSync, 1500);
+toggleInit('clsTog', async on => {
+  if (on && !(canSave() && REC.mine)){ setToggle('clsTog', false); toast(canSave() ? '먼저 아홉 온도를 모두 기록하고 ① 문제를 풀어요.' : '입장한 학생만 볼 수 있어요. 선생님은 교사 모드의 [반별 그래프]에서 볼 수 있어요.'); return; }
+  REC.show = on; if (!on) return;
+  const r = await rpc('tvol_class_recs', { p_sid:S.me.sid, p_token:S.me.token });
+  if (!r.ok){ REC.show = false; setToggle('clsTog', false); toast(errMsg(r.err)); return; }
+  REC.list = r.list || []; setText('clsNote', REC.list.length ? '친구 ' + REC.list.length + '명의 그래프를 연한 선으로 겹쳤어요. 비슷한 점과 다른 점을 찾아보세요.' : '아직 기록을 마친 친구가 없어요. 잠시 뒤 다시 켜 보세요.');
+});
+
+const LAB_MB = MissionBox({ box:'labMissions', title:'탐구 순서', missions:[
+  { key:'lab1', title:'① 장치 준비',
+    how:'아래 실험 화면에서 [약 60 ℃ 물 붓기]를 누르고 색소가 움직이는 모습을 봐요. 그다음 [물 식히기]로 50 ℃를 만들고 [눈금 기록하기]를 눌러요.',
+    checks:() => [[LAB.on, '약 60 ℃ 물 붓기'], [LAB.on && LAB.tt <= 50, '물을 50 ℃까지 식히기'], [LAB.rec[50] != null, '50 ℃일 때 눈금 기록하기']],
+    qs:[{ q:'실험하는 동안 유리병 속 기체의 양은 어떻게 될까요?', opts:['색소 옆으로 빠져나가 줄어든다','막혀 있어서 변하지 않는다','뜨거운 물에서 기체가 생겨 늘어난다'], no:'고무마개와 피펫은 파라핀 필름으로 막았고, 피펫 속은 색소가 막고 있어요.' },
+        { q:'온도와 부피의 관계를 알아보려면 무엇을 같게 해야 할까요?', opts:['온도와 부피','온도와 압력','압력과 기체의 양'], no:'맨 위의 「무엇을 같게 하고, 무엇을 다르게 할까?」를 다시 읽어 보세요.' }] },
+  { key:'lab2', title:'② 눈금 읽기',
+    how:'[물 식히기]를 누를 때마다 2 ℃씩 낮아져요. 색소가 멈추면 [눈금 기록하기]를 눌러 34 ℃까지 기록해요. 태블릿 그래프에 점이 찍혀요.',
+    checks:() => [[recN() >= 9, '아홉 온도에서 눈금 기록하기 (' + recN() + '/9)']],
+    qs:[{ q:'온도가 낮아질 때 피펫 눈금의 값이 작아졌어요. 이것은 무엇을 뜻하나요?', opts:['유리병 속 기체의 부피가 늘어났다','유리병 속 기체의 부피가 줄어들었다','유리병 속 기체의 양이 줄어들었다'], no:'색소가 아래로 내려오면 색소 아래쪽 공간은 넓어질까요, 좁아질까요? 기체는 밖으로 새지 않아요.' },
+        { q:'그래프의 점들은 어떤 모양으로 놓여 있나요?', opts:['거의 곧은 선 모양이다','둥글게 휘어진 선 모양이다','모두 같은 높이에 있다'], no:'그래프에 그려진 주황색 선을 다시 보세요.' }] },
+  { key:'lab3', title:'③ 다시 데우고 정리',
+    how:'이번에는 반대로 해 봐요. [물 데우기]를 여러 번 눌러 40 ℃가 넘게 데우면서 색소가 어떻게 움직이는지 관찰하고 문장을 완성해요.',
+    checks:() => [[LAB.hot, '물을 다시 40 ℃까지 데우기']],
+    blanks:[{ pre:'물을 데우면 피펫 속 색소가 ', opts:['내려가요','올라가요'], post:'. ' }, { pre:'압력이 일정할 때, 기체의 온도가 높아지면 부피는 일정하게 ', opts:['늘어나고','줄어들고'] }, { pre:', 온도가 낮아지면 부피는 일정하게 ', opts:['늘어나요','줄어들어요'], post:'.' }],
+    no:'물을 데울 때와 식힐 때 색소가 움직인 방향을 떠올리며 다시 골라 보세요.' }],
+  doneEl:() => el('div', { class:'textbook' }, '탐구 완료! 교과서 209쪽에 결과를 정리해요.',
+    el('ol', {}, el('li', { text:'[친구들 그래프 겹쳐 보기]를 켜고 내 그래프와 비교해요. 공통점과 차이점은 무엇인가요? 그 까닭은 무엇일까요?' }), el('li', { text:'기체의 온도와 부피 사이에는 어떤 관계가 있는지 내 말로 써요.' }))) });
+
+const labKey = () => canSave() ? 'tvol_lab_' + S.me.sid : null;
+function labStore(){ const k = labKey(); if (k) putLS(k, { on:LAB.on, tt:LAB.tt, rec:LAB.rec, run:LAB.run, hot:LAB.hot }); }
+function labLoad(){
+  const k = labKey(); if (!k) return; REC.mine = null; REC.list = []; REC.show = false; setToggle('clsTog', false);
+  try { const d = JSON.parse(localStorage.getItem(k) || 'null'); if (d && d.run && Array.isArray(d.run.n) && d.rec) Object.assign(LAB, labNew(), { on:!!d.on, lv:d.on ? 1 : 0, tt:d.tt, tw:d.tt, tg:d.on ? d.tt : ROOM, rec:d.rec, run:d.run, hot:!!d.hot }); else Object.assign(LAB, labNew()); } catch (e){}
+  labRender();
+}
+let varsShut = false;
+function labRender(){
+  if (!varsShut && S.progress.has('lab1')){ varsShut = true; $('varsBox').open = false; }
+  LAB_MB.render(); labStore();
+  const t = $('labTable'); t.textContent = '';
+  t.append(el('tr', {}, el('th', { text:'온도(℃)' }), el('th', { text:'피펫 눈금(mL)' })));
+  const next = TEMPS.find(v => LAB.rec[v] == null);
+  TEMPS.forEach(v => t.append(el('tr', { class: v === next ? 'now' : '' }, el('td', { class:'v', text:v }), el('td', { class:'v', text: LAB.rec[v] != null ? LAB.rec[v].toFixed(2) : (v === next ? '읽을 차례' : '') }))));
+  $('labIn').disabled = LAB.on; $('labIn').textContent = LAB.on ? '물을 부었어요' : '약 60 ℃ 물 붓기';
+  $('labCool').textContent = LAB.on && LAB.tt > 50 ? '50 ℃까지 식히기' : '2 ℃ 식히기';
+  $('labHeat').textContent = LAB.on && LAB.tt >= 50 ? '60 ℃로 데우기' : '2 ℃ 데우기';
+}
+function labStep(dt){
+  LAB.t += dt; if (LAB.msgT > 0) LAB.msgT -= dt; if (LAB.pour > 0) LAB.pour -= dt;
+  LAB.lv = clamp(LAB.lv + (LAB.on ? dt * 0.9 : -1), 0, 1);
+  LAB.tw += (LAB.tt - LAB.tw) * Math.min(1, dt * 2.6);
+  LAB.tg += ((LAB.on ? LAB.tw : ROOM) - LAB.tg) * Math.min(1, dt * (LAB.lv < 1 ? 0.7 : 2.2));
+}
+const PX = { x:190, y0:392, k:98, w:26 };      // 피펫: 0 눈금 y, 1 mL당 픽셀
+const pipY = v => PX.y0 - v * PX.k;
+function labDraw(){
+  const ctx = lctx, x = PX.x, r = readAt(LAB.tg), hotQ = (LAB.tw - 25) / 40;
+  scene(ctx, 680, 638);
+  // 스탠드와 집게
+  rr(ctx, 14, 620, 150, 18, 6); fillStroke(ctx, '#7c6f86', 4); rr(ctx, 34, 40, 14, 582, 6); fillStroke(ctx, '#b9b0bd', 4);
+  rr(ctx, 26, 300, 30, 34, 6); fillStroke(ctx, '#62b8e0', 4); rr(ctx, 54, 310, x - 54 - 22, 13, 5); fillStroke(ctx, '#b9b0bd', 4);
+  // 물
+  const top = 602 - 176 * LAB.lv, L = 66, R = 318, B = 616;
+  if (LAB.lv > 0){ ctx.fillStyle = heatCol(hotQ, 0.42); ctx.fillRect(L + 3, top, R - L - 6, B - top - 2); line(ctx, [[L + 6, top], [R - 6, top]], heatCol(hotQ, 0.95), 5); }
+  if (LAB.pour > 0){ line(ctx, [[256, 372], [256, Math.max(top, 380)]], heatCol(LAB.pourHot ? 1 : 0, 0.9), 13); label(ctx, 266, 350, LAB.pourHot ? '뜨거운 물' : '실온의 물', LAB.pourHot ? '#bf4441' : '#2f6f94', 22, 'center'); }
+  // 유리병
+  ctx.beginPath(); ctx.moveTo(x - 24, 442); ctx.lineTo(x - 24, 462); ctx.quadraticCurveTo(x - 62, 474, x - 62, 506); ctx.lineTo(x - 62, 590); ctx.quadraticCurveTo(x - 62, 604, x - 48, 604); ctx.lineTo(x + 48, 604); ctx.quadraticCurveTo(x + 62, 604, x + 62, 590); ctx.lineTo(x + 62, 506); ctx.quadraticCurveTo(x + 62, 474, x + 24, 462); ctx.lineTo(x + 24, 442);
+  ctx.fillStyle = 'rgba(255,255,255,.62)'; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.lineJoin = 'round'; ctx.stroke();
+  line(ctx, [[x - 48, 512], [x - 48, 578]], 'rgba(255,255,255,.95)', 7); plain(ctx, x, 548, '기체', '#7a6247', 27);
+  // 비커
+  ctx.beginPath(); ctx.moveTo(L - 8, 392); ctx.lineTo(L, 402); ctx.lineTo(L, B - 14); ctx.quadraticCurveTo(L, B + 4, L + 18, B + 4); ctx.lineTo(R - 18, B + 4); ctx.quadraticCurveTo(R, B + 4, R, B - 14); ctx.lineTo(R, 402); ctx.lineTo(R + 8, 392); ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.stroke();
+  if (LAB.on) steam(ctx, 268, top - 4, LAB.t, clamp((LAB.tw - 36) / 20, 0, 0.9));
+  // 고무마개, 파라핀 필름
+  rr(ctx, x - 28, 420, 56, 32, 6); fillStroke(ctx, '#7c6f86', 4); rr(ctx, x - 19, 404, 38, 20, 6); fillStroke(ctx, '#f1ead8', 3);
+  // 피펫
+  const w = PX.w; ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fillRect(x - w / 2, 62, w, 346);
+  const yb = pipY(r), dye = 0.42 * PX.k; ctx.fillStyle = '#e9615d'; ctx.fillRect(x - w / 2 + 2, yb - dye, w - 4, dye);
+  line(ctx, [[x - w / 2, 408], [x - w / 2, 62]], INK, 4); line(ctx, [[x + w / 2, 408], [x + w / 2, 62]], INK, 4);
+  for (let i = 0; i <= 33; i++){ const y = pipY(i / 10), big10 = i % 10 === 0; line(ctx, [[x - w / 2, y], [x - w / 2 + (big10 ? 17 : i % 5 === 0 ? 12 : 7), y]], INK, big10 ? 3 : 1.6); if (big10) label(ctx, x - w / 2 - 10, y, String(i / 10), INK, 25, 'right'); }
+  // 디지털 온도계
+  rr(ctx, 296, 470, 10, 112, 5); fillStroke(ctx, '#d8d2dc', 3); ctx.beginPath(); ctx.moveTo(301, 470); ctx.lineTo(301, 438); ctx.lineTo(346, 412); ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.stroke();
+  rr(ctx, 330, 352, 98, 62, 12); fillStroke(ctx, '#4f7f96', 4); rr(ctx, 339, 361, 80, 44, 7); fillStroke(ctx, '#d8efdc', 3); plain(ctx, 379, 384, LAB.on ? LAB.tw.toFixed(0) + ' ℃' : '-', INK, 28);
+  // 돋보기: 색소 아랫부분의 눈금
+  const mx = 340, my = 178, mr = 86, K = 300;
+  line(ctx, [[x + w / 2 + 4, yb], [mx - mr - 4, my]], '#cdb889', 3);
+  ctx.save(); ctx.beginPath(); ctx.arc(mx, my, mr, 0, 7); ctx.fillStyle = '#fffdf6'; ctx.fill(); ctx.clip();
+  ctx.fillStyle = '#f7c5bd'; ctx.fillRect(mx - 34, my - 0.42 * K, 78, 0.42 * K); ctx.fillStyle = '#e9615d'; ctx.fillRect(mx - 34, my - 5, 78, 5);
+  line(ctx, [[mx - 36, my - 100], [mx - 36, my + 100]], INK, 4); line(ctx, [[mx + 46, my - 100], [mx + 46, my + 100]], INK, 4);
+  for (let i = Math.max(0, Math.floor(r * 10) - 4); i <= r * 10 + 4; i++){ const y = my - (i / 10 - r) * K, five = i % 5 === 0; line(ctx, [[mx - 36, y], [mx - 36 + (five ? 34 : 22), y]], INK, five ? 4 : 2.5); plain(ctx, mx - 42, y, (i / 10).toFixed(1), INK, five ? 22 : 18, 'right'); }
+  ctx.restore(); ctx.beginPath(); ctx.arc(mx, my, mr, 0, 7); ctx.strokeStyle = '#9b6634'; ctx.lineWidth = 9; ctx.stroke();
+  label(ctx, mx, my + mr + 24, '색소 아랫부분', '#bf4441', 23);
+  tabletDraw(ctx, r);
+}
+/* 그래프 좌표: 가로 온도, 세로 피펫 눈금 */
+function recAxes(ctx, gx, gy, gw, gh){
+  const px = t => gx + (t - 32) / 20 * gw, py = v => gy - v / 2.5 * gh;
+  ctx.lineWidth = 2; ctx.strokeStyle = '#e3d3ac';
+  for (let t = 34; t <= 50; t += 4){ ctx.beginPath(); ctx.moveTo(px(t), gy); ctx.lineTo(px(t), gy - gh); ctx.stroke(); plain(ctx, px(t), gy + 20, String(t), '#7a6247', 21); }
+  for (let v = 0; v <= 2.5; v += 0.5){ ctx.beginPath(); ctx.moveTo(gx, py(v)); ctx.lineTo(gx + gw, py(v)); ctx.stroke(); plain(ctx, gx - 11, py(v), v.toFixed(1), '#7a6247', 20, 'right'); }
+  line(ctx, [[gx, gy - gh], [gx, gy], [gx + gw, gy]], INK, 4);
+  plain(ctx, gx - 50, gy - gh - 27, '피펫 눈금(mL)', INK, 22, 'left'); plain(ctx, gx + gw, gy + 48, '온도(℃)', INK, 22, 'right');
+  return { px, py };
+}
+function tabletDraw(ctx, r){
+  const X = 452, Y = 34, W = 532, H = 588;
+  rr(ctx, X, Y, W, H, 30); fillStroke(ctx, '#c98f55', 5); rr(ctx, X + 18, Y + 18, W - 36, H - 36, 16); fillStroke(ctx, '#fffdf6', 4);
+  rr(ctx, X + 34, Y + 34, 216, 78, 14); fillStroke(ctx, '#fff1cf', 3); rr(ctx, X + 264, Y + 34, 234, 78, 14); fillStroke(ctx, '#e5f4fb', 3);
+  plain(ctx, X + 50, Y + 73, '온도', '#7a6247', 22, 'left'); plain(ctx, X + 236, Y + 73, LAB.on ? LAB.tw.toFixed(0) + ' ℃' : '-', '#bf4441', 34, 'right');
+  plain(ctx, X + 278, Y + 73, '눈금', '#7a6247', 22, 'left'); plain(ctx, X + 486, Y + 73, r.toFixed(2) + ' mL', INK, 34, 'right');
+  const { px, py } = recAxes(ctx, X + 88, Y + 492, 394, 318);
+  if (REC.show) REC.list.forEach(a => { line(ctx, a.map((v, i) => [px(TEMPS[i]), py(v)]), 'rgba(98,184,224,.55)', 3); });
+  if (recN() >= 9) line(ctx, [50, 34].map(t => [px(t), py((t - ROOM) * SLOPE + LAB.run.off * (t - ROOM) / 31)]), 'rgba(246,162,110,.9)', 6);
+  TEMPS.forEach(t => { if (LAB.rec[t] == null) return; ctx.beginPath(); ctx.arc(px(t), py(LAB.rec[t]), 9, 0, 7); fillStroke(ctx, '#e9615d', 3); });
+  if (LAB.on && LAB.tg <= 51){ ctx.beginPath(); ctx.arc(px(LAB.tg), py(r), 14, 0, 7); ctx.strokeStyle = '#3c8fb8'; ctx.lineWidth = 4; ctx.stroke(); }
+  else if (!recN()) plain(ctx, X + 290, Y + 330, '50 ℃부터 기록해요', '#a58f73', 25);
+}
+function labUI(){
+  const next = TEMPS.find(x => LAB.rec[x] == null);
+  setText('labStatus', LAB.msgT > 0 ? LAB.msg : !LAB.on ? '실온에서 색소 아랫부분이 눈금 0에 있어요. [약 60 ℃ 물 붓기]를 눌러 보세요.' : !labSettled() ? '유리병 속 기체와 물의 온도가 같아지기를 기다리는 중이에요.'
+    : next == null ? (LAB.hot ? '데우면 색소가 올라가고, 식히면 내려와요.' : '모두 기록했어요! 이제 [물 데우기]로 온도를 다시 높여 보세요.') : LAB.tt > 50 ? '물을 50 ℃까지 식혀요.' : LAB.tt === next ? LAB.tt + ' ℃예요. [눈금 기록하기]를 눌러요.' : '다음은 ' + next + ' ℃ 차례예요.');
+}
+
+/* =====================================================================
+   탭 2: 입자 모형 (교과서 210~211쪽)
+   ===================================================================== */
+const partCv = $('partCanvas'), pctx = partCv.getContext('2d');
+const PT = { w:250, y0:478, h:225, r:10, N:16, sp:190, base:40 };
+const pf = T => 1 + 0.0075 * (T - PT.base);      // 온도에 따른 부피와 빠르기 (잘 보이도록 실제보다 크게)
+const PA = { t:0, T:PT.base, go:0, home:false, f:1, cold:0, hot:0, arrows:false, arrowsT:0, sy:[], flashes:[] };
+PA.sy = [270, 730].map(cx => ({ cx, ps:Array.from({ length:PT.N }, () => { const a = rnd(0, 6.283); return { x:rnd(-105, 105), y:rnd(14, PT.h - 14), vx:Math.cos(a), vy:Math.sin(a) }; }) }));
+holdInit($('partCold'), v => { PA.go = v ? -1 : 0; PA.home = false; });
+holdInit($('partHot'), v => { PA.go = v ? 1 : 0; PA.home = false; });
+$('partHome').addEventListener('click', () => { PA.home = true; });
+toggleInit('partArrows', on => { PA.arrows = on; });
+function partStep(dt){
+  PA.t += dt;
+  if (PA.home){ const d = PT.base - PA.T; PA.T += clamp(d, -40 * dt, 40 * dt); if (Math.abs(d) < 0.3){ PA.T = PT.base; PA.home = false; } }
+  else PA.T = clamp(PA.T + PA.go * 24 * dt, 0, 100);
+  PA.f += (pf(PA.T) - PA.f) * Math.min(1, dt * 2.5);      // 뚜껑은 조금 늦게 따라 움직임
+  if (PA.T <= 5) PA.cold += dt; if (PA.T >= 95) PA.hot += dt; if (PA.arrows) PA.arrowsT += dt;
+  PA.sy.forEach((s, si) => {
+    const H = PT.h * (si ? PA.f : 1), v = PT.sp * (si ? pf(PA.T) : 1), L = PT.w / 2 - PT.r - 3, r = PT.r;
+    s.ps.forEach(p => {
+      p.x += p.vx * v * dt; p.y += p.vy * v * dt; let h = null, n = 0;
+      if (p.x < -L){ p.x = -L; p.vx = Math.abs(p.vx); h = [-PT.w / 2, p.y]; n = Math.abs(p.vx); }
+      if (p.x > L){ p.x = L; p.vx = -Math.abs(p.vx); h = [PT.w / 2, p.y]; n = Math.abs(p.vx); }
+      if (p.y < r){ p.y = r; p.vy = Math.abs(p.vy); h = [p.x, 0]; n = Math.abs(p.vy); }
+      if (p.y > H - r){ p.y = H - r; if (p.vy > 0){ h = [p.x, H]; n = Math.abs(p.vy); } p.vy = -Math.abs(p.vy); }
+      if (h && n > 0.12 && PA.flashes.length < 120) PA.flashes.push({ x:s.cx + h[0], y:PT.y0 - h[1], t:0, k:n * v / PT.sp });
+    });
+  });
+  PA.flashes.forEach(f => f.t += dt); PA.flashes = PA.flashes.filter(f => f.t < 0.3);
+}
+function thermo(ctx, x, y, q, txt){   // 온도계: q 0~1
+  ctx.beginPath(); ctx.moveTo(x - 11, y - 150); ctx.arc(x, y - 150, 11, Math.PI, 0); ctx.lineTo(x + 11, y - 16); ctx.arc(x, y, 20, -0.98, Math.PI + 0.98); ctx.closePath(); fillStroke(ctx, '#fffdf6', 4);
+  line(ctx, [[x, y - 3], [x, y - 22 - 122 * clamp(q, 0, 1)]], '#e9615d', 9); ctx.beginPath(); ctx.arc(x, y, 12, 0, 7); ctx.fillStyle = '#e9615d'; ctx.fill();
+  label(ctx, x, y - 188, txt, '#bf4441', 27);
+}
+function partDraw(){
+  const ctx = pctx; scene(ctx, 620, 580);
+  PA.sy.forEach((s, si) => {
+    const x = s.cx, w = PT.w, l = x - w / 2, T = si ? PA.T : PT.base, H = PT.h * (si ? PA.f : 1), yp = PT.y0 - H, q = T / 100;
+    // 물이 담긴 그릇
+    ctx.fillStyle = heatCol(q, 0.55); ctx.fillRect(l - 34, 452, w + 68, 118); line(ctx, [[l - 34, 452], [l - 3, 452]], heatCol(q), 5); line(ctx, [[l + w + 3, 452], [l + w + 34, 452]], heatCol(q), 5);
+    ctx.beginPath(); ctx.moveTo(l - 36, 430); ctx.lineTo(l - 36, 560); ctx.quadraticCurveTo(l - 36, 576, l - 20, 576); ctx.lineTo(l + w + 20, 576); ctx.quadraticCurveTo(l + w + 36, 576, l + w + 36, 560); ctx.lineTo(l + w + 36, 430); ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.stroke();
+    plain(ctx, x, 532, T > 65 ? '뜨거운 물' : T < 20 ? '차가운 물' : '미지근한 물', INK, 26);
+    // 통
+    ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.fillRect(l, 104, w, PT.y0 - 104); ctx.fillStyle = heatCol(q, 0.16); ctx.fillRect(l, yp, w, H);
+    line(ctx, [[l, 104], [l, PT.y0 + 2], [l + w, PT.y0 + 2], [l + w, 104]], INK, 6);
+    // 움직이는 뚜껑과 추 (늘 같은 무게)
+    rr(ctx, l + 3, yp - 22, w - 6, 21, 6); fillStroke(ctx, '#b9b0bd', 4); rr(ctx, x - 44, yp - 60, 88, 38, 8); fillStroke(ctx, '#c98f55', 4); plain(ctx, x, yp - 40, '추', '#fff', 25);
+    if (si && Math.abs(PA.f - 1) > 0.02){ const y1 = PT.y0 - PT.h; ctx.setLineDash([10, 9]); line(ctx, [[l - 30, y1], [l + w + 30, y1]], '#9b6634', 3); ctx.setLineDash([]); label(ctx, l + w + 36, y1, '(가)의 높이', '#9b6634', 21, 'left'); }
+    s.ps.forEach(p => { const X = x + p.x, Y = Math.max(yp + 10, PT.y0 - p.y), v = PT.sp * (si ? pf(PA.T) : 1); if (PA.arrows) arrow(ctx, X, Y, X + p.vx * v * 0.24, Y - p.vy * v * 0.24, '#7a6247', 4); ball(ctx, X, Y, PT.r, '#9cc8ff'); });
+    label(ctx, x, 28, si ? '(나) 온도를 바꿔 볼 통' : '(가) 온도가 일정한 통', si ? '#bf4441' : INK, 27);
+    thermo(ctx, l - 72, 400, q, Math.round(T) + ' ℃');
+  });
+  PA.flashes.forEach(f => { ctx.strokeStyle = 'rgba(233,97,93,' + (1 - f.t / 0.3) + ')'; ctx.lineWidth = 2 + 3 * f.k; ctx.beginPath(); ctx.arc(f.x, f.y, 4 + f.t * 85 * f.k, 0, 7); ctx.stroke(); });
+}
+function partUI(){
+  const cmp = (d, a, b) => Math.abs(d) < 0.02 ? '(가)와 같음' : d > 0 ? '(가)보다 ' + a : '(가)보다 ' + b, d = pf(PA.T) - 1;
+  setText('pgT', cmp(d, '높음', '낮음')); setText('pgS', cmp(d, '강함', '약함')); setText('pgV', cmp(PA.f - 1, '큼', '작음'));
+  $('pgTf').style.width = clamp(50 + d * 95, 4, 98) + '%'; $('pgSf').style.width = clamp(50 + d * 95, 4, 98) + '%'; $('pgVf').style.width = clamp(50 + (PA.f - 1) * 95, 4, 98) + '%';
+  setText('partStatus', PA.T <= 5 ? '아주 차가워졌어요. 입자들이 움직이는 모습을 (가)와 비교해 보세요.' : PA.T >= 95 ? '아주 뜨거워졌어요. 입자들이 움직이는 모습을 (가)와 비교해 보세요.' : PA.go < 0 ? '(나)를 식히는 중이에요.' : PA.go > 0 ? '(나)를 데우는 중이에요.' : '파란 버튼이나 주황 버튼을 꾹 누르고 있으면 (나)의 온도가 변해요.');
+}
+const PART_MB = MissionBox({ box:'partMissions', title:'입자로 생각하기', missions:[
+  { key:'part1', title:'① 식혀 보기', how:'[꾹 눌러 식히기]로 (나)를 5 ℃ 아래까지 식히고, 5초 동안 입자들을 (가)와 비교해 보세요.',
+    checks:() => [[PA.cold >= 5, '5 ℃ 아래에서 5초 관찰하기' + (PA.cold > 0 && PA.cold < 5 ? ' (' + Math.floor(PA.cold) + '초)' : '')]],
+    qs:[{ q:'온도가 낮아지면 기체 입자의 운동은 어떻게 되나요?', opts:['빨라진다','느려진다','멈춘다'], no:'(가)와 (나)에서 입자 하나씩을 눈으로 따라가 보세요.' },
+        { q:'그때 기체의 부피는 어떻게 되나요?', opts:['늘어난다','변하지 않는다','줄어든다'], no:'점선은 (가)의 높이예요. (나)의 뚜껑은 점선보다 위에 있나요, 아래에 있나요?' }] },
+  { key:'part2', title:'② 비교표 채우기', how:'[빠르기 화살표]를 켜고 (나)를 식혀 보세요. 화살표가 길수록 빠른 입자예요. 온도가 낮아질 때 입자가 어떻게 되는지 골라요. (교과서 210쪽 표)',
+    checks:() => [[PA.arrowsT >= 2, '빠르기 화살표 켜 보기'], [PA.cold >= 5, '(나)를 식혀서 관찰하기']], rows:true,
+    blanks:[{ pre:'입자의 크기', opts:['변함없다','커진다','작아진다'] }, { pre:'입자의 개수', opts:['변함없다','많아진다','적어진다'] }, { pre:'입자의 운동 빠르기', opts:['변함없다','빨라진다','느려진다'] }, { pre:'입자가 벽면에 충돌하는 세기', opts:['변함없다','강해진다','약해진다'] }],
+    no:'틀린 칸이 있어요. 두 통의 입자 개수와 크기, 화살표의 길이, 빨간 충돌 표시의 크기를 다시 비교해 보세요.' },
+  { key:'part3', title:'③ 데우고 설명하기', how:'이번에는 [꾹 눌러 데우기]로 (나)를 95 ℃ 넘게 데워 관찰하고, 설명을 완성해 보세요. (압력은 일정해요)',
+    checks:() => [[PA.hot >= 3, '95 ℃ 넘게 데워 3초 관찰하기']],
+    blanks:[{ pre:'기체의 온도가 높아지면 입자의 개수는 ', opts:['변하지 않지만','많아지고'] }, { pre:', 입자의 운동이 ', opts:['느려지면서','빨라지면서'] }, { pre:' 용기 벽면에 충돌하는 세기가 ', opts:['커져요','작아져요'], post:'. ' }, { pre:'그래서 벽면을 강하게 밀어내어 기체의 부피가 ', opts:['줄어들어요','늘어나요'], post:'.' }],
+    no:'데웠을 때 입자의 움직임과 뚜껑의 높이를 떠올리며 다시 골라 보세요.' }],
+  doneEl:() => el('div', { class:'textbook' }, '해 보기 완료! 교과서 210쪽의 표와 211쪽 3번, 스스로 평가하기를 직접 써 봐요. 아래 말을 넣어 모둠 친구에게 설명해 보세요.',
+    el('div', { style:'font-family:"Gowun Dodum",sans-serif;color:var(--ink);margin-top:6px', text:'기체의 온도, 기체 입자의 개수, 입자 운동의 빠르기, 벽면에 충돌하는 세기, 기체의 부피' })) });
+
+/* =====================================================================
+   탭 3: 생활 속 예시 (교과서 212~213쪽)
+   ===================================================================== */
+const lifeCv = $('lifeCanvas'), fctx = lifeCv.getContext('2d');
+const LF = { act:'ball', t:0, s:0, go:false, did:{} };
+const ease = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }, part = (s, a, b) => ease((s - a) / (b - a)), mix = (a, b, q) => a + (b - a) * q;
+/* 입자: 방향(vx, vy)은 길이 1, 실제 빠르기는 온도에 따라 달라짐 */
+const gas = (n, init) => Array.from({ length:n }, () => { const a = rnd(0, 6.283), [x, y] = init(); return { x, y, vx:Math.cos(a), vy:Math.sin(a) }; });
+function refl(p, nx, ny){ const v = p.vx * nx + p.vy * ny; if (v > 0){ p.vx -= 2 * v * nx; p.vy -= 2 * v * ny; } }   // (nx, ny): 벽 바깥쪽 방향
+const fly = (ps, d) => ps.forEach(p => { p.x += p.vx * d; p.y += p.vy * d; });
+function inOval(ps, a, b, m){ a -= m; b -= m; ps.forEach(p => { const u = p.x / a, v = p.y / b, d = Math.hypot(u, v); if (d > 1){ p.x = u / d * a; p.y = v / d * b; const nx = p.x / a / a, ny = p.y / b / b, k = Math.hypot(nx, ny); refl(p, nx / k, ny / k); } }); }
+function inBox(ps, l, r, t, b, m){ ps.forEach(p => { if (p.x < l + m){ p.x = l + m; p.vx = Math.abs(p.vx); } if (p.x > r - m){ p.x = r - m; p.vx = -Math.abs(p.vx); } if (p.y < t + m){ p.y = t + m; p.vy = Math.abs(p.vy); } if (p.y > b - m){ p.y = b - m; p.vy = -Math.abs(p.vy); } }); }
+const dots = (ctx, ps, ox, oy, r) => ps.forEach(p => ball(ctx, ox + p.x, oy + p.y, r || 9, '#9cc8ff'));
+const GAS = {
+  ball:gas(15, () => [rnd(-60, 60), rnd(-20, 70)]), pip:gas(14, () => [rnd(-40, 40), rnd(80, 380)]), bowl:gas(12, () => [rnd(-130, 130), rnd(-30, 0)]),
+  air:gas(24, () => [rnd(-70, 70), rnd(-60, 60)]), milk:gas(13, () => [rnd(-100, 100), rnd(230, 300)])
+};
+function cloud(ctx, x, y, k){ ctx.beginPath(); ctx.arc(x, y, 26 * k, 0, 7); ctx.arc(x + 30 * k, y - 12 * k, 30 * k, 0, 7); ctx.arc(x + 64 * k, y, 24 * k, 0, 7); ctx.fillStyle = '#fffdf6'; ctx.fill(); }
+function hand(ctx, x, y, flip){   // 옆에서 감싸 쥐는 손가락
+  ctx.save(); ctx.translate(x, y); if (flip) ctx.scale(-1, 1);
+  rr(ctx, -210, -52, 150, 150, 40); fillStroke(ctx, '#ffd9b8', 5);
+  for (let i = 0; i < 4; i++){ rr(ctx, -110, -70 + i * 44, 118, 42, 21); fillStroke(ctx, '#ffe2c6', 5); }
+  ctx.restore();
+}
+const LIFE = {
+  ball:{ dur:4.2, go:'따뜻한 물에 넣기', page:'교과서 212쪽', temp:s => part(s, 0.22, 0.7), vol:s => part(s, 0.35, 0.95),
+    st:['찌그러진 탁구공이에요. 탁구공 속에도 기체가 들어 있어요.', '탁구공 속 입자의 움직임과 찌그러진 곳을 잘 보세요.', '탁구공이 펴졌어요!'],
+    geo(s){ const d = mix(48, 0, this.vol(s)), y = mix(176, 372, part(s, 0, 0.2)); return { x:500, y, R:112, d, ang:-0.75 }; },
+    dent(g){ const D = 150, c = g.R + D - g.d; return [Math.cos(g.ang) * c, Math.sin(g.ang) * c, D]; },
+    step(s, dt, v){ const g = this.geo(s), ps = GAS.ball; fly(ps, v * dt); inOval(ps, g.R, g.R, 13); if (g.d > 1){ const [dx, dy, D] = this.dent(g); ps.forEach(p => { const ex = p.x - dx, ey = p.y - dy, q = Math.hypot(ex, ey) || 1; if (q < D + 13){ p.x = dx + ex / q * (D + 13); p.y = dy + ey / q * (D + 13); refl(p, -ex / q, -ey / q); } }); } },
+    draw(ctx, s){ scene(ctx, 600, 556); const g = this.geo(s);
+      ctx.fillStyle = 'rgba(246,190,150,.5)'; ctx.fillRect(243, 330, 514, 212);
+      const q = (g.R * g.R + (g.R + 150 - g.d) ** 2 - 150 * 150) / (2 * g.R * (g.R + 150 - g.d)), al = g.d > 1 ? Math.acos(clamp(q, -1, 1)) : 0;
+      ctx.beginPath(); ctx.arc(g.x, g.y, g.R, g.ang + al, g.ang - al + Math.PI * 2);
+      if (g.d > 1){ const [dx, dy, D] = this.dent(g), sx = Math.cos(g.ang - al) * g.R - dx, sy = Math.sin(g.ang - al) * g.R - dy, ex = Math.cos(g.ang + al) * g.R - dx, ey = Math.sin(g.ang + al) * g.R - dy; ctx.arc(g.x + dx, g.y + dy, D, Math.atan2(sy, sx), Math.atan2(ey, ex), true); }
+      ctx.closePath(); fillStroke(ctx, '#ffc37a', 6); if (g.d > 1){ ctx.save(); ctx.setLineDash([9, 9]); ctx.beginPath(); ctx.arc(g.x, g.y, g.R, g.ang - al, g.ang + al); ctx.strokeStyle = '#d97c47'; ctx.lineWidth = 3; ctx.stroke(); ctx.restore(); } dots(ctx, GAS.ball, g.x, g.y);
+      ctx.fillStyle = 'rgba(246,170,130,.25)'; ctx.fillRect(243, 330, 514, 212); line(ctx, [[246, 330], [754, 330]], 'rgba(236,140,100,.9)', 5);
+      ctx.beginPath(); ctx.moveTo(228, 262); ctx.lineTo(240, 276); ctx.lineTo(240, 528); ctx.quadraticCurveTo(240, 548, 260, 548); ctx.lineTo(740, 548); ctx.quadraticCurveTo(760, 548, 760, 528); ctx.lineTo(760, 276); ctx.lineTo(772, 262); ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.stroke();
+      steam(ctx, 330, 320, LF.t, 0.9); steam(ctx, 680, 320, LF.t + 1, 0.9); label(ctx, 330, 500, '따뜻한 물', '#bf4441', 28); if (s < 0.02) label(ctx, 690, 130, '찌그러진 곳', '#9b6634', 26); } },
+  pip:{ dur:4.5, go:'가운데를 손으로 잡기', page:'교과서 212쪽', temp:s => part(s, 0.15, 0.6), vol:s => part(s, 0.25, 0.8),
+    st:['피펫 끝에 마지막 액체 방울이 남아 있어요. 윗부분의 입구는 손가락으로 막았어요.', '손의 체온이 피펫 속 기체에 전해지고 있어요.', '손으로 잡기만 했는데 액체 방울이 밀려 나왔어요!'],
+    step(s, dt, v){ const ps = GAS.pip; fly(ps, v * dt); inBox(ps, -52, 52, 62, mix(392, 452, this.vol(s)), 12); },
+    draw(ctx, s){ scene(ctx, 600, 566); const X = 500, b = mix(392, 452, this.vol(s)), h = part(s, 0, 0.15), out = part(s, 0.55, 0.82), fall = part(s, 0.84, 0.98);
+      const edge = y => y < 452 ? 54 : mix(54, 13, clamp((y - 452) / 62, 0, 1));
+      ctx.beginPath(); ctx.moveTo(X - 54, 52); ctx.lineTo(X - 54, 452); ctx.lineTo(X - 13, 514); ctx.lineTo(X - 13, 536); ctx.lineTo(X + 13, 536); ctx.lineTo(X + 13, 514); ctx.lineTo(X + 54, 452); ctx.lineTo(X + 54, 52); ctx.closePath(); ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.fill();
+      const lt = mix(b, 522, out); ctx.fillStyle = '#e9615d'; ctx.beginPath(); ctx.moveTo(X - edge(lt), lt); if (lt < 452) ctx.lineTo(X - 54, 452); if (lt < 514) ctx.lineTo(X - 13, 514); ctx.lineTo(X - 13, 536); ctx.lineTo(X + 13, 536); if (lt < 514) ctx.lineTo(X + 13, 514); if (lt < 452) ctx.lineTo(X + 54, 452); ctx.lineTo(X + edge(lt), lt); ctx.closePath(); ctx.fill();
+      line(ctx, [[X - 54, 52], [X - 54, 452], [X - 13, 514], [X - 13, 536]], INK, 6); line(ctx, [[X + 54, 52], [X + 54, 452], [X + 13, 514], [X + 13, 536]], INK, 6);
+      dots(ctx, GAS.pip, X, 0);
+      if (out > 0.05 && fall < 1){ const yy = 536 + 16 * out + fall * 20, R = 5 + 14 * out; ctx.beginPath(); ctx.arc(X, Math.min(yy, 560), R, 0, 7); fillStroke(ctx, '#e9615d', 3); } if (fall >= 1){ ctx.beginPath(); ctx.ellipse(X, 574, 44, 9, 0, 0, 7); fillStroke(ctx, '#e9615d', 3); }
+      rr(ctx, X - 78, 14, 156, 42, 21); fillStroke(ctx, '#ffe2c6', 5); label(ctx, X + 100, 34, '손가락으로 막은 입구', '#9b6634', 24, 'left');
+      if (h > 0){ ctx.globalAlpha = h; hand(ctx, X - 62 - (1 - h) * 70, 220, false); hand(ctx, X + 62 + (1 - h) * 70, 220, true); ctx.globalAlpha = 1; for (let i = 0; i < 3 && s > 0.12; i++){ arrow(ctx, X - 92, 180 + i * 56, X - 60, 180 + i * 56, '#e9615d', 7); arrow(ctx, X + 92, 180 + i * 56, X + 60, 180 + i * 56, '#e9615d', 7); } label(ctx, X + 300, 356, '손의 체온', '#bf4441', 28); }
+    } },
+  bowl:{ dur:5, go:'뜨거운 국 담기', page:'교과서 212~213쪽', temp:s => part(s, 0.15, 0.55), vol:s => part(s, 0.25, 0.65),
+    st:['바닥이 오목한 그릇이에요. 그릇 아래 오목한 곳에는 기체가 있어요. (옆에서 자른 모습)', '그릇 아래 기체가 데워지고 있어요.', '아무도 밀지 않았는데 그릇이 움직였어요!'],
+    step(s, dt, v){ const ps = GAS.bowl, q = this.vol(s); fly(ps, v * dt); inBox(ps, -158, 158, mix(-34, -52, q), 14, 10); },
+    draw(ctx, s){ scene(ctx, 600, 470); const q = this.vol(s), mv = part(s, 0.6, 1) * 150, wob = s > 0.6 && s < 1 ? Math.sin(LF.t * 22) * 2 : 0, X = 420 + mv, up = q * 9 + wob, y = 466 - up, soup = part(s, 0, 0.16), top = mix(-34, -52, q);
+      ctx.fillStyle = heatCol(this.temp(s), 0.45); ctx.beginPath(); ctx.moveTo(X - 166, 466); ctx.lineTo(X - 160, y - 30); ctx.quadraticCurveTo(X, y - 78, X + 160, y - 30); ctx.lineTo(X + 166, 466); ctx.closePath(); ctx.fill();
+      if (q > 0.5 && s < 1) [[-1, X - 186], [1, X + 186]].forEach(([d, ax]) => arrow(ctx, ax, 456, ax + d * 58, 456, '#e9615d', 8));
+      // 그릇 단면
+      ctx.beginPath(); ctx.moveTo(X - 270, y - 210); ctx.quadraticCurveTo(X - 250, y - 60, X - 172, y - 34); ctx.lineTo(X - 172, y); ctx.lineTo(X - 150, y); ctx.lineTo(X - 146, y - 30); ctx.quadraticCurveTo(X, y - 74, X + 146, y - 30); ctx.lineTo(X + 150, y); ctx.lineTo(X + 172, y); ctx.lineTo(X + 172, y - 34); ctx.quadraticCurveTo(X + 250, y - 60, X + 270, y - 210); ctx.lineTo(X + 246, y - 210); ctx.quadraticCurveTo(X + 226, y - 84, X + 140, y - 62); ctx.quadraticCurveTo(X, y - 100, X - 140, y - 62); ctx.quadraticCurveTo(X - 226, y - 84, X - 246, y - 210); ctx.closePath();
+      if (soup > 0){ ctx.save(); const sy = y - 78 - 88 * soup; ctx.beginPath(); ctx.moveTo(X - 246, y - 210); ctx.quadraticCurveTo(X - 226, y - 84, X - 140, y - 62); ctx.quadraticCurveTo(X, y - 100, X + 140, y - 62); ctx.quadraticCurveTo(X + 226, y - 84, X + 246, y - 210); ctx.closePath(); ctx.clip(); ctx.fillStyle = '#f0a65c'; ctx.fillRect(X - 260, sy, 520, 160); line(ctx, [[X - 260, sy], [X + 260, sy]], '#d97c47', 5); ctx.restore();
+        [[-120, '#6fbf4f'], [-20, '#fffaea'], [90, '#6fbf4f']].forEach(([d, c]) => { rr(ctx, X + d, sy - 8, 44, 18, 6); fillStroke(ctx, c, 3); }); steam(ctx, X - 90, sy - 24, LF.t, soup * 0.9); steam(ctx, X + 90, sy - 24, LF.t + 1.2, soup * 0.9); }
+      ctx.beginPath(); ctx.moveTo(X - 270, y - 210); ctx.quadraticCurveTo(X - 250, y - 60, X - 172, y - 34); ctx.lineTo(X - 172, y); ctx.lineTo(X - 150, y); ctx.lineTo(X - 146, y - 30); ctx.quadraticCurveTo(X, y - 74, X + 146, y - 30); ctx.lineTo(X + 150, y); ctx.lineTo(X + 172, y); ctx.lineTo(X + 172, y - 34); ctx.quadraticCurveTo(X + 250, y - 60, X + 270, y - 210); ctx.lineTo(X + 246, y - 210); ctx.quadraticCurveTo(X + 226, y - 84, X + 140, y - 62); ctx.quadraticCurveTo(X, y - 100, X - 140, y - 62); ctx.quadraticCurveTo(X - 226, y - 84, X - 246, y - 210); ctx.closePath(); fillStroke(ctx, '#9cc7d8', 5);
+      GAS.bowl.forEach(p => { const lim = y - 30 - 22 * (1 - (p.x / 158) ** 2) + 12, yy = clamp(y - 12 + p.y * 0.6, lim, 456); ball(ctx, X + p.x * 0.86, yy, 8, '#9cc8ff'); });
+      if (mv > 4){ ctx.setLineDash([12, 10]); line(ctx, [[150, 250], [150, 462]], '#9b6634', 4); ctx.setLineDash([]); label(ctx, 150, 226, '처음 자리', '#9b6634', 24); }
+      label(ctx, X, 540, '그릇 아래 오목한 곳의 기체', '#4a3a2a', 27); line(ctx, [[X, 518], [X, 476]], INK, 3); } },
+  air:{ dur:5.5, go:'불을 붙여 데우기', page:'교과서 213쪽', temp:s => part(s, 0.08, 0.55), vol:s => part(s, 0.15, 0.62),
+    st:['공기를 채운 열기구예요. 아직 풍선이 덜 팽팽해요.', '기구 속 공기가 데워지고 있어요. 풍선의 모양을 잘 보세요.', '풍선이 팽팽해지고 하늘로 떠올랐어요!'],
+    geo(s){ const q = this.vol(s); return { x:500, y:mix(300, 296, q) - 72 * part(s, 0.6, 1), a:mix(118, 172, q), b:mix(134, 160, q) }; },
+    step(s, dt, v){ const g = this.geo(s); fly(GAS.air, v * dt); inOval(GAS.air, g.a, g.b, 13); },
+    draw(ctx, s){ ctx.fillStyle = '#cfe9f3'; ctx.fillRect(0, 0, 1000, 600); cloud(ctx, 130, 150, 1.2); cloud(ctx, 790, 100, 1); ctx.fillStyle = '#8fd06f'; ctx.beginPath(); ctx.moveTo(0, 540); ctx.quadraticCurveTo(250, 496, 520, 540); ctx.quadraticCurveTo(780, 574, 1000, 520); ctx.lineTo(1000, 600); ctx.lineTo(0, 600); ctx.fill(); line(ctx, [[0, 598], [1000, 598]], '#4c9435', 6);
+      const g = this.geo(s), { x, y, a, b } = g, by = y + b + 52, q = this.vol(s), sag = (1 - q) * 12;
+      line(ctx, [[x - 52, y + b * 0.93], [x - 32, by]], INK, 4); line(ctx, [[x + 52, y + b * 0.93], [x + 32, by]], INK, 4);
+      const env = () => { ctx.beginPath(); for (let i = 0; i <= 80; i++){ const th = i / 80 * 6.2832, k = 1 - sag / 130 * (0.5 + 0.5 * Math.sin(th * 9 + 1)), px = x + Math.cos(th) * a * k, py = y + Math.sin(th) * b * k; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.closePath(); };
+      env(); ctx.save(); ctx.fillStyle = '#ffe08a'; ctx.fill(); ctx.clip(); ctx.fillStyle = 'rgba(246,162,110,.55)'; [-0.72, 0.28].forEach(d => ctx.fillRect(x + a * d, y - b, a * 0.44, b * 2)); ctx.restore(); env(); ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.stroke();
+      GAS.air.forEach(p => ball(ctx, x + p.x * (1 - sag / 130), y + p.y * (1 - sag / 130), 9, '#9cc8ff'));
+      rr(ctx, x - 40, by, 80, 56, 10); fillStroke(ctx, '#c98f55', 5); line(ctx, [[x - 38, by + 20], [x + 38, by + 20]], '#9b6634', 4);
+      if (s > 0.03){ const f = 1 + Math.sin(LF.t * 17) * 0.15; ctx.beginPath(); ctx.moveTo(x - 13, by - 6); ctx.quadraticCurveTo(x - 17, by - 28 * f, x, by - 46 * f); ctx.quadraticCurveTo(x + 17, by - 28 * f, x + 13, by - 6); ctx.closePath(); fillStroke(ctx, '#ff9d4d', 4); }
+      if (s > 0.62){ const L = 44; arrow(ctx, x + a + 60, y + 60, x + a + 60, y + 60 - L * 1.6, '#bf4441', 11); } } },
+  milk:{ dur:5.2, go:'냉장고에서 꺼내기', page:'교과서 208쪽, 211쪽', temp:s => part(s, 0.18, 0.6), vol:s => part(s, 0.25, 0.8),
+    st:['냉장고 안에 있는 우유예요. 우유갑 윗부분에는 기체가 있어요. (속이 보이게 그렸어요)', '우유갑 안 기체의 온도가 올라가고 있어요. 빨대를 잘 보세요.', '마시지도 않았는데 빨대에서 우유가 떨어져요!'],
+    lvl(s){ return mix(306, 350, this.vol(s)); },
+    step(s, dt, v){ fly(GAS.milk, v * dt); inBox(GAS.milk, -118, 118, 206, this.lvl(s), 13); },
+    draw(ctx, s){ const o = part(s, 0, 0.18); scene(ctx, 600, 548, '#fbeed3'); ctx.globalAlpha = 1 - o; ctx.fillStyle = '#d3eaf5'; ctx.fillRect(0, 0, 1000, 552); line(ctx, [[0, 548], [1000, 548]], '#8fb9cc', 8); line(ctx, [[0, 90], [1000, 90]], '#a9cfdf', 5); label(ctx, 130, 46, '냉장고 안', '#2f6f94', 30); ctx.globalAlpha = 1; if (o > 0.5) label(ctx, 150, 46, '따뜻한 방 안', '#bf4441', 30);
+      const X = 440, l = X - 124, r = X + 124, y = this.lvl(s), up = part(s, 0.35, 0.72);
+      ctx.beginPath(); ctx.moveTo(l, 198); ctx.lineTo(l + 34, 130); ctx.lineTo(r - 34, 130); ctx.lineTo(r, 198); ctx.closePath(); fillStroke(ctx, '#9cd0e6', 5); rr(ctx, l + 34, 104, 180, 28, 5); fillStroke(ctx, '#62b8e0', 5);
+      ctx.fillStyle = '#eaf6fb'; ctx.fillRect(l, 198, r - l, 350); ctx.fillStyle = '#fffdf6'; ctx.fillRect(l, y, r - l, 546 - y); line(ctx, [[l, y], [r, y]], '#d8cbb0', 5);
+      // 빨대: 우유 속에서 위로 나와 옆으로 꺾임
+      const path = [[X + 74, 520], [X + 74, 92], [X + 104, 66], [X + 262, 66], [X + 284, 92]]; line(ctx, path, INK, 27); line(ctx, path, '#ffe6df', 19);
+      const len = [], tot = path.slice(1).reduce((a, p, i) => { const d = Math.hypot(p[0] - path[i][0], p[1] - path[i][1]); len.push(d); return a + d; }, 0); let q = mix(520 - y, tot, up); const pts = [path[0]]; for (let i = 0; i < len.length && q > 0; i++){ const k = Math.min(1, q / len[i]); pts.push([mix(path[i][0], path[i + 1][0], k), mix(path[i][1], path[i + 1][1], k)]); q -= len[i]; } line(ctx, pts, '#fff8ea', 13); line(ctx, pts, 'rgba(205,186,150,.55)', 4);
+      ctx.beginPath(); ctx.rect(l, 198, r - l, 350); ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.stroke(); rr(ctx, l + 30, 420, 112, 74, 12); fillStroke(ctx, '#62b8e0', 4); plain(ctx, l + 86, 458, '우유', '#fff', 34);
+      dots(ctx, GAS.milk, X, 0); label(ctx, l - 16, 254, '기체', INK, 27, 'right');
+      if (s > 0.72){ [0, 0.5].forEach(d => { const p = (LF.t * 0.75 + d) % 1, yy = 104 + p * p * 430; ctx.beginPath(); ctx.arc(X + 286, yy, 10, 0, 7); fillStroke(ctx, '#fffdf6', 3); }); ctx.beginPath(); ctx.ellipse(X + 286, 552, 66 * part(s, 0.74, 1), 9, 0, 0, 7); fillStroke(ctx, '#fffdf6', 3); } } }
+};
+const LX = {
+  ball:['찌그러진 탁구공', ['따뜻한 물 때문에 탁구공 속 <기체의 온도가 높아져요>.', '기체 <입자의 운동이 활발해져요>.', '탁구공 속 <기체의 부피가 늘어나요>.', '찌그러진 곳이 밀려 나와 탁구공이 펴져요.']],
+  pip:['피펫 속 마지막 액체 방울', ['피펫 윗부분의 입구를 막고 가운데를 손으로 잡아요.', '체온 때문에 피펫 속 <기체의 온도가 높아져요>.', '입자의 운동이 활발해지면서 <부피가 늘어나요>.', '늘어난 기체가 액체 방울을 밀어내요.']],
+  bowl:['저절로 움직이는 그릇', ['뜨거운 국이 그릇 아래의 <기체를 데워요>.', '기체의 <부피가 늘어나요>.', '늘어난 기체가 그릇의 빈틈으로 밀고 나와요.', '그러면서 그릇이 식탁에서 움직여요.']],
+  air:['하늘로 떠오르는 열기구', ['불을 붙이면 기구 속 <공기의 온도가 높아져요>.', '공기의 <부피가 늘어나> 풍선이 팽팽해져요.', '늘어난 공기의 일부는 아래쪽 입구로 빠져나가요.', '기구 속 공기가 주변 공기보다 가벼워져 떠올라요.']],
+  milk:['냉장고에서 꺼낸 우유', ['따뜻한 곳에 두면 우유갑 안 <기체의 온도가 올라가요>.', '기체의 <부피가 늘어나요>.', '늘어난 기체가 우유를 밀어내요.', '우유가 빨대를 타고 올라와 떨어져요.']] };
+const LIFE_OF = { life1:'ball', life2:'pip', life3:'bowl', life4:'air', life5:'milk' };
+const seen = a => () => [[!!LF.did[a], '[' + LIFE[a].go + '] 누르고 끝까지 관찰하기']];
+const LIFE_MB = MissionBox({ box:'lifeMissions', title:'문제 풀기', stay:true, onDone:() => lifeDone(), onPick:m => setLife(LIFE_OF[m.key], true), missions:[
+  { key:'life1', title:'① 탁구공', how:'아래에서 [따뜻한 물에 넣기]를 누르고 탁구공 속 입자를 관찰한 다음 문제를 풀어요.', checks:seen('ball'),
+    qs:[{ q:'찌그러진 탁구공을 따뜻한 물에 넣으면 펴지는 까닭은?', opts:['물이 탁구공 속으로 들어가기 때문','탁구공 속 기체의 부피가 늘어나기 때문','탁구공 속 기체 입자의 크기가 커지기 때문'], no:'탁구공 속 입자의 크기와 개수는 그대로예요. 입자의 움직임은 어떻게 달라졌나요?' }] },
+  { key:'life2', title:'② 피펫', how:'피펫 끝에 남은 마지막 방울을 어떻게 떨어뜨릴까요? 아래에서 [가운데를 손으로 잡기]를 눌러 봐요.', checks:seen('pip'),
+    blanks:[{ pre:'손의 체온 때문에 피펫 속 기체의 온도가 ', opts:['높아져요','낮아져요'], post:'. ' }, { pre:'그러면 기체 입자의 운동이 ', opts:['활발해지면서','둔해지면서'] }, { pre:' 부피가 ', opts:['줄어들어','늘어나'], post:' 액체 방울을 밀어내요.' }], no:'손으로 잡은 다음 입자의 빠르기와 기체가 있는 공간이 어떻게 변했나요?' },
+  { key:'life3', title:'③ 국 그릇', how:'바닥이 오목한 그릇에 뜨거운 음식을 담으면 그릇이 저절로 움직일 때가 있어요. 아래에서 [뜨거운 국 담기]를 눌러 봐요.', checks:seen('bowl'),
+    qs:[{ q:'뜨거운 국을 담은 그릇이 식탁에서 저절로 움직이는 까닭은?', opts:['뜨거운 국이 그릇 안에서 출렁거리기 때문','그릇 아래 기체의 부피가 줄어들어 그릇을 끌어당기기 때문','그릇 아래 기체의 부피가 늘어나 빈틈으로 밀고 나오기 때문'], no:'그릇 아래 오목한 곳에 있는 입자들을 다시 관찰해 보세요.' }] },
+  { key:'life4', title:'④ 열기구', how:'아래에서 [불을 붙여 데우기]를 누르고 풍선의 모양을 관찰해요.', checks:seen('air'),
+    blanks:[{ pre:'불을 붙이면 기구 속 공기의 온도가 ', opts:['낮아지고','높아지고'] }, { pre:', 부피가 ', opts:['늘어나','줄어들어'], post:' 풍선이 팽팽해져요. ' }, { pre:'그 결과 기구 속 공기가 주변 공기보다 ', opts:['무거워져','가벼워져'], post:' 열기구가 하늘로 떠올라요.' }], no:'오른쪽 설명을 차례대로 읽고 다시 골라 보세요.' },
+  { key:'life5', title:'⑤ 우유', how:'208쪽 첫 부분에 나온 이야기예요. 아래에서 [냉장고에서 꺼내기]를 누르고 빨대를 관찰해요.', checks:seen('milk'),
+    qs:[{ q:'냉장고에서 꺼내 놓은 우유의 빨대에서 우유가 떨어지는 까닭은?', opts:['우유갑 안 기체의 부피가 늘어나 우유를 밀어내기 때문','우유갑 안 기체의 부피가 줄어들어 우유를 끌어 올리기 때문','우유갑 안 기체의 양이 늘어나 우유를 밀어내기 때문'], no:'우유갑 안 입자의 개수는 그대로예요. 기체가 있는 공간은 어떻게 변했나요?' }] }],
+  doneEl:() => el('div', { class:'textbook' }, '교과서 212~213쪽 완료! 213쪽 스스로 평가하기를 직접 써 봐요.', el('ol', {}, el('li', { text:'해 보기: 온도에 따라 기체의 부피가 변하는 예를 더 찾아 모둠 친구들과 이야기해요. 온도가 높아졌나요, 낮아졌나요? 부피는 어떻게 되었나요?' }))) });
+function lifeDone(){ document.querySelectorAll('#lifePick .actbtn').forEach(b => { const k = Object.keys(LIFE_OF).find(x => LIFE_OF[x] === b.dataset.act); b.querySelector('.done').textContent = LIFE_MB.done({ key:k }) ? '완료' : ''; }); lifeExpl(); }
+const lifeKey = () => canSave() ? 'tvol_life_' + S.me.sid : null;
+function lifeLoad(){ LF.did = {}; const k = lifeKey(); if (k) try { const d = JSON.parse(localStorage.getItem(k) || 'null'); if (d && d.did && typeof d.did === 'object') LF.did = d.did; } catch (e){} LIFE_MB.render(); lifeDone(); }
+function lifeExpl(){ const ok = !!LF.did[LF.act] || LIFE_MB.done({ key:Object.keys(LIFE_OF).find(k => LIFE_OF[k] === LF.act) }); $('lxWait').classList.toggle('hidden', ok); $('lxChain').classList.toggle('hidden', !ok); }
+function setLife(a, fromBox){
+  LF.act = a; LF.s = 0; LF.go = false; document.querySelectorAll('#lifePick .actbtn').forEach(b => b.classList.toggle('on', b.dataset.act === a));
+  $('lifeKick').textContent = LIFE[a].page; $('lifeGo').textContent = LIFE[a].go; $('lxTitle').textContent = LX[a][0];
+  const ol = $('lxChain'); ol.textContent = ''; LX[a][1].forEach(s => ol.append(el('li', {}, s.split(/[<>]/).map((t, i) => i % 2 ? el('b', { text:t }) : t))));
+  if (!fromBox) LIFE_MB.open(Object.keys(LIFE_OF).find(k => LIFE_OF[k] === a)); lifeDone(); lifeSize();
+}
+function lifeSize(){ if (!$('pane-life').classList.contains('hidden')) resizeCanvas(lifeCv, 1000, 600); }
+document.querySelectorAll('#lifePick .actbtn').forEach(b => b.addEventListener('click', () => setLife(b.dataset.act)));
+$('lifeGo').addEventListener('click', () => { if (LF.s >= 1) LF.s = 0; LF.go = true; });
+$('lifeBack').addEventListener('click', () => { LF.s = 0; LF.go = false; });
+function lifeStep(dt){
+  const L = LIFE[LF.act]; LF.t += dt;
+  if (LF.go){ LF.s = Math.min(1, LF.s + dt / L.dur); if (LF.s >= 1){ LF.go = false; if (!LF.did[LF.act]){ LF.did[LF.act] = 1; const k = lifeKey(); if (k) putLS(k, { did:LF.did }); lifeExpl(); } } }
+  L.step(LF.s, dt, 105 + 150 * L.temp(LF.s));
+}
+function lifeUI(){
+  const L = LIFE[LF.act], s = LF.s, q = L.temp(s), v = L.vol(s); L.draw(fctx, s);
+  setText('lifeStatus', L.st[s <= 0 ? 0 : s < 1 ? 1 : 2]);
+  $('lgTf').style.width = 25 + q * 65 + '%'; $('lgVf').style.width = 40 + v * 50 + '%'; setText('lgT', q < 0.05 ? '처음' : '높아짐'); setText('lgV', v < 0.05 ? '처음' : '늘어남');
+}
+
+/* =====================================================================
+   탭 4: 정리 문제 (교과서 215쪽)
+   ===================================================================== */
+const QZ = [['tire', '추운 겨울날, 자동차 바퀴가 평소보다 홀쭉해졌다.'], ['snack', '과자 봉지를 들고 높은 산에 올라갔더니 봉지가 빵빵해졌다.'], ['bubble', '잠수부가 내쉰 공기 방울이 수면으로 올라갈수록 커졌다.'], ['pet', '뚜껑을 꼭 닫은 빈 페트병을 냉장고에 넣어 두었더니 찌그러졌다.'],
+  ['shoe', '뛰어올랐다가 착지할 때 운동화 밑창의 공기 주머니가 납작해졌다.'], ['tube', '물놀이 튜브를 뜨거운 햇볕 아래에 두었더니 더 팽팽해졌다.'], ['ice', '풍선을 얼음물에 담갔더니 작아졌다.'], ['vac', '감압 용기에 풍선을 넣고 공기를 뺐더니 풍선이 커졌다.']];
+const QP = { pick:{}, busy:false };
+function quizUI(){
+  return el('div', { class:'qzs' }, QZ.map(([k, t], i) => {
+    const a = S.ans['quiz1.' + k], pk = QP.pick[k], ok = !!a || S.progress.has('quiz1');
+    const B = (v, cls, txt) => el('button', { class:'btn ' + cls + (a && a.a === v ? ' pick' : ''), type:'button', disabled:ok, onclick:async () => {
+      if (QP.busy) return; QP.busy = true; const r = await answer('quiz1', k, v); QP.busy = false; if (!r) return; QP.pick[k] = v;
+      if (r.right && (r.done || (!canSave() && QZ.every(q => S.ans['quiz1.' + q[0]])))) S.progress.add('quiz1'); QUIZ_MB.render(); } }, txt);
+    return el('div', { class:'qz' + (ok ? ' ok' : pk ? ' no' : '') }, el('p', { text:(i + 1) + '. ' + t }), el('div', { class:'two' }, B('t', 't', '온도 때문'), B('p', 'p', '압력 때문')),
+      a ? el('div', { class:'fb', text:a.msg }) : !ok && pk ? el('div', { class:'fb', text:'다시 생각해 봐요. 기체를 둘러싼 것 중에 달라진 것은 온도인가요, 누르는 압력인가요?' }) : null);
+  }));
+}
+const QUIZ_MB = MissionBox({ box:'quizMissions', title:'정리 문제', missions:[
+  { key:'quiz1', title:'① 온도? 압력?', how:'기체의 부피가 변한 여덟 가지 예예요. 무엇이 달라져서 부피가 변했는지 골라요.', custom:quizUI },
+  { key:'quiz2', title:'② 온도를 높이면', how:'일정한 양의 기체가 든 주사기의 입구를 막고 온도를 높였어요. 압력은 일정해요. 각각 어떻게 될까요?', rows:true,
+    blanks:[{ pre:'기체의 부피', opts:['늘어난다','줄어든다','변함없다'] }, { pre:'입자의 개수', opts:['많아진다','적어진다','변함없다'] }, { pre:'입자의 운동 빠르기', opts:['빨라진다','느려진다','변함없다'] }, { pre:'입자 사이의 거리', opts:['멀어진다','가까워진다','변함없다'] }, { pre:'벽면에 충돌하는 세기', opts:['강해진다','약해진다','변함없다'] }], no:'틀린 칸이 있어요. ② 입자 모형에서 (나)를 데웠을 때를 떠올려 보세요.' },
+  { key:'quiz3', title:'③ 두 가지 비교하기', how:'압력을 바꿨을 때와 온도를 바꿨을 때를 비교하며 문장을 완성해요. 기체의 양은 일정해요.',
+    blanks:[{ pre:'온도가 일정할 때 압력이 커지면, 기체의 부피는 ', opts:['늘어나고','줄어들고'] }, { pre:' 입자의 운동 빠르기는 ', opts:['빨라져요','느려져요','변하지 않아요'], post:'. ' }, { pre:'압력이 일정할 때 온도가 높아지면, 기체의 부피는 ', opts:['늘어나고','줄어들고'] }, { pre:' 입자의 운동 빠르기는 ', opts:['느려져요','빨라져요','변하지 않아요'], post:'.' }], no:'주사기를 누를 때에는 온도가 그대로였어요. 입자의 빠르기는 무엇에 따라 달라지나요?' }],
+  doneEl:() => el('div', { class:'textbook', text:'모든 정리를 마쳤어요! 교과서 215쪽 스스로 정리하기의 빈칸을 직접 써 봐요.' }) });
+setLife('ball'); labRender(); PART_MB.render(); QUIZ_MB.render();
+
+function chipsInit(boxId, getCur, setCur){
+  const box = $(boxId); box.textContent = '';
+  const mk = (v, txt) => el('button', { class:'chip' + (getCur() === v ? ' on' : ''), type:'button', onclick:() => { setCur(v); chipsInit(boxId, getCur, setCur); } }, txt);
+  box.append(mk(0, '전체'));
+  for (let c = 1; c <= CLASS_COUNT; c++) box.append(mk(c, c + '반'));
+}
+/* =====================================================================
+   교사 모드
+   ===================================================================== */
+const T = { view:'tabs', data:null, timer:null, present:false };
+function askTeacher(){ $('inPw').value = ''; showMsg('pwErr', ''); openModal('mTeacher'); setTimeout(() => $('inPw').focus(), 50); }
+$('entryTeacherBtn').addEventListener('click', () => { if (!configOk){ showMsg('entryErr', '설정 파일(config.js)을 먼저 채워 주세요.'); return; } askTeacher(); });
+$('teacherBtn').addEventListener('click', () => { if (S.teacherPw) openTeacher(); else askTeacher(); });
+$('inPw').addEventListener('keydown', e => { if (e.key === 'Enter') $('pwGo').click(); });
+$('pwGo').addEventListener('click', async () => {
+  const pw = $('inPw').value; if (!pw) return;
+  const btn = $('pwGo'); btn.disabled = true;
+  const r = await rpc('tvol_t_login', { p_pw:pw });
+  btn.disabled = false;
+  if (!r.ok){ showMsg('pwErr', errMsg(r.err)); return; }
+  S.teacherPw = r.key; $('inPw').value = ''; lastTouch = Date.now(); closeModal('mTeacher'); openTeacher();
+});
+function openTeacher(){
+  if (S.pub){ S.wasPub = true; S.pub = false; }
+  stopAllHolds();
+  showScreen('teacher'); clearInterval(pollTimer); clearInterval(pubEntryTimer);
+  tShow(T.view); loadOverview();
+  clearInterval(T.timer); T.timer = setInterval(() => { if (!$('teacher').classList.contains('hidden')) loadOverview(); }, 6000);
+}
+document.querySelectorAll('#tNav button').forEach(b => b.addEventListener('click', () => tShow(b.dataset.t)));
+function tShow(v){
+  T.view = v;
+  document.querySelectorAll('#tNav button').forEach(b => b.classList.toggle('on', b.dataset.t === v));
+  ['tabs', 'students', 'rec', 'nicks'].forEach(x => $('t-' + x).classList.toggle('hidden', x !== v));
+  renderTeacher();
+}
+async function loadOverview(){
+  const r = await rpc('tvol_t_overview', { p_pw:S.teacherPw });
+  if (!r.ok){ if (r.err === 'wrong' || r.err === 'locked' || r.err === 'expired'){ toast(errMsg(r.err)); teacherLogout(); } return; }
+  T.data = r; S.tabs = r.tabs; renderTeacher();
+}
+const TAB_INFO = {
+  lab:['① 온도와 부피 실험', '교과서 208~209쪽 탐구. 온도에 따른 피펫 눈금 읽기, 표와 그래프 (3단계)'],
+  part:['② 입자 모형', '교과서 210~211쪽 해 보기. 식히고 데우며 입자 비교 (3단계)'],
+  life:['③ 생활 속 예시', '교과서 212~213쪽. 탁구공, 피펫, 국 그릇, 열기구, 우유 (5단계)'],
+  quiz:['④ 정리 문제', '교과서 215쪽. 온도 때문인지 압력 때문인지 구별하기 (3단계)'] };
+const PUB_TXT = '입장 없이 해 볼 수 있어요 (기록은 저장 안 됨)';
+const MARKS = [['lab', 3], ['part', 3], ['life', 5], ['quiz', 3]];
+function renderTeacher(){
+  const d = T.data; if (!d) return;
+  const sw = $('tabSwitches'); sw.textContent = '';
+  Object.entries(TAB_INFO).forEach(([k, [name, sub]]) => {
+    const open = !!d.tabs[k], pk = 'pub_' + k, pub = !!d.tabs[pk];
+    sw.append(el('div', { class:'card' }, el('h4', { text:name }), el('div', { style:'color:var(--ink2)', text:sub }),
+      el('div', { style:'font-weight:800;margin-top:8px', text:'입장한 학생' }),
+      el('div', { class:'bigswitch' },
+        el('button', { class:'open' + (open ? ' on' : ''), type:'button', onclick:() => setTab(k, true) }, '열기'),
+        el('button', { class:'close' + (!open ? ' on' : ''), type:'button', onclick:() => setTab(k, false) }, '닫기')),
+      el('div', { style:'font-weight:800;color:' + (open ? 'var(--ok)' : 'var(--bad)'), text: open ? '지금 학생에게 열려 있어요' : '지금 학생에게 닫혀 있어요' }),
+      el('div', { class:'pubbox' + (pub ? ' on' : '') },
+        el('div', { style:'font-weight:800', text:'로그인 없이 보기' }),
+        el('div', { style:'color:var(--ink2);font-size:15px', text:PUB_TXT }),
+        el('div', { class:'bigswitch' },
+          el('button', { class:'open' + (pub ? ' on' : ''), type:'button', onclick:() => setTab(pk, true) }, '켜기'),
+          el('button', { class:'close' + (!pub ? ' on' : ''), type:'button', onclick:() => setTab(pk, false) }, '끄기')),
+        el('div', { style:'font-weight:800;color:' + (pub ? 'var(--ok)' : 'var(--ink2)'), text: pub ? '켜짐 — 주소를 아는 누구나 볼 수 있어요' : '꺼짐' }))));
+  });
+  const reqs = d.students.filter(s => s.pending_nick);
+  const nb = $('nickBadge'); nb.textContent = reqs.length; nb.classList.toggle('hidden', !reqs.length);
+  const nl = $('nickList'); nl.textContent = '';
+  if (!reqs.length) nl.append(el('div', { class:'empty', text:'닉네임 변경 요청이 없어요.' }));
+  reqs.forEach(s => nl.append(el('div', { class:'req' }, el('b', { text:s.sid }), el('span', { text:s.nick }), el('span', { class:'arrow', text:'→' }), el('b', { style:'color:var(--brandInk)', text:s.pending_nick }),
+    el('span', { style:'margin-left:auto;display:flex;gap:8px' },
+      el('button', { class:'btn small teal', type:'button', onclick:() => tNick(s.sid, 'approve') }, '승인'),
+      el('button', { class:'btn small danger', type:'button', onclick:() => tNick(s.sid, 'reject') }, '거절')))));
+  renderRec(d);
+  chipsInit('tStuChips', () => S.tStuCls, v => { S.tStuCls = v; renderTeacher(); });
+  const list = d.students.filter(s => !S.tStuCls || s.cls === S.tStuCls);
+  const allDone = s => { const pg = new Set(s.progress || []); return MARKS.every(([k, n]) => Array.from({ length:n }, (_, i) => k + (i + 1)).every(x => pg.has(x))); };
+  $('tStuSum').textContent = '입장한 학생 ' + list.length + '명 · 모든 활동 완료 ' + list.filter(allDone).length + '명';
+  const tb = $('tStuTable'); tb.textContent = '';
+  tb.append(el('tr', {}, ['학번', '닉네임', '온도와 부피', '입자 모형', '생활 속 예시', '정리 문제', '시간, 오답', ''].map(h => el('th', { text:h }))));
+  list.forEach(s => {
+    const pg = new Set(s.progress || []);
+    const cells = MARKS.map(([k, n]) => el('td', { class:'marks' }, Array.from({ length:n }, (_, i) => el('span', { class: pg.has(k + (i + 1)) ? 'y' : '', text:'①②③④⑤'[i] }))));
+    tb.append(el('tr', {}, el('td', { text:s.sid }),
+      el('td', {}, el('b', { text:s.nick }), s.pending_nick ? el('span', { style:'color:var(--brandInk);font-size:14px', text:' (요청: ' + s.pending_nick + ')' }) : null),
+      cells, el('td', { style:'white-space:nowrap;font-size:17px', text:(s.mins == null ? '-' : '약 ' + s.mins + '분') + ', ' + (s.wrong || 0) + '번' }),
+      el('td', { style:'white-space:nowrap' },
+        el('button', { class:'btn small', type:'button', onclick:() => openTNick(s, false) }, '닉네임 바꾸기'), ' ',
+        el('button', { class:'btn small dice', type:'button', title:'랜덤 닉네임 고르기', onclick:() => openTNick(s, true) }, '랜덤'), ' ',
+        el('button', { class:'btn small danger', type:'button', onclick:() => tDelStudent(s) }, '기록 삭제'))));
+  });
+  if (!list.length) tb.append(el('tr', {}, el('td', { colspan:'8', class:'empty', text:'아직 입장한 학생이 없어요.' })));
+}
+function renderRec(d){
+  chipsInit('tRecChips', () => S.tRecCls || 0, v => { S.tRecCls = v; renderTeacher(); });
+  const list = d.students.filter(s => !S.tRecCls || s.cls === S.tRecCls), done = list.filter(s => Array.isArray(s.rec) && s.rec.length === 9);
+  $('tRecSum').textContent = '측정 완료 ' + done.length + '명 / 입장 ' + list.length + '명';
+  const cv = $('tRecCv'); resizeCanvas(cv, 900, 520); const ctx = cv.getContext('2d'); ctx.fillStyle = '#fffdf6'; ctx.fillRect(0, 0, 900, 520);
+  const { px, py } = recAxes(ctx, 90, 450, 780, 380), COL = ['#62b8e0', '#6fbf4f', '#f6a26e', '#b58ad6', '#e9615d', '#c98f55', '#e9b93a'];
+  done.forEach((s, i) => { const c = COL[(S.tRecCls ? i : s.cls - 1) % COL.length]; ctx.globalAlpha = done.length > 12 ? 0.55 : 0.9; line(ctx, s.rec.map((v, j) => [px(TEMPS[j]), py(v)]), c, 3.5); ctx.globalAlpha = 1; });
+  if (done.length > 1){ line(ctx, TEMPS.map((t, j) => [px(t), py(done.reduce((a, s) => a + s.rec[j], 0) / done.length)]), INK, 6); plain(ctx, 860, 50, '검은 선: 평균', INK, 22, 'right'); }
+  if (!done.length) plain(ctx, 480, 260, '아직 측정을 마친 학생이 없어요', '#a58f73', 28);
+  const tb = $('tRecTable'); tb.textContent = '';
+  tb.append(el('tr', {}, ['학번', '닉네임'].concat(TEMPS.map(t => t + ' ℃')).map(h => el('th', { text:h }))));
+  list.forEach(s => tb.append(el('tr', {}, el('td', { text:s.sid }), el('td', {}, el('b', { text:s.nick })), TEMPS.map((t, j) => el('td', { text: s.rec ? Number(s.rec[j]).toFixed(2) : '-' })))));
+  if (!list.length) tb.append(el('tr', {}, el('td', { colspan:'11', class:'empty', text:'아직 입장한 학생이 없어요.' })));
+}
+async function setTab(k, open){
+  const isPub = k.startsWith('pub_'), base = isPub ? k.slice(4) : k;
+  if (isPub && open && !await askConfirm('주소를 아는 사람은 누구나 입장하지 않고 "' + TAB_INFO[base][0] + '"을(를) 볼 수 있어요.' + ' (기록은 저장되지 않음)' + '\n켤까요?', '켜기')) return;
+  const r = await rpc('tvol_t_set_tab', { p_pw:S.teacherPw, p_tab:k, p_open:open });
+  if (!r.ok){ toast(errMsg(r.err)); return; }
+  T.data.tabs = r.tabs; S.tabs = r.tabs; renderTeacher();
+  toast(TAB_INFO[base][0] + (isPub ? (open ? ' — 로그인 없이 보기를 켰어요.' : ' — 로그인 없이 보기를 껐어요.') : (open ? ' 열었어요.' : ' 닫았어요.')));
+}
+let tNickTarget = null;
+function openTNick(s, random){
+  tNickTarget = s;
+  $('tNickInfo').textContent = s.sid + ' 학생 · 지금 닉네임: ' + s.nick;
+  $('inTNick').value = random ? randomNick() : s.nick;
+  showMsg('tNickErr', ''); openModal('mTNick');
+}
+$('tNickSave').addEventListener('click', async () => {
+  const v = $('inTNick').value.trim(), s = tNickTarget; if (!s) return;
+  if (!nickOk(v)){ showMsg('tNickErr', errMsg('bad_nick')); return; }
+  if (v === s.nick){ closeModal('mTNick'); return; }
+  const r = await rpc('tvol_t_nick', { p_pw:S.teacherPw, p_sid:s.sid, p_action:'set', p_new:v });
+  if (!r.ok){ showMsg('tNickErr', errMsg(r.err)); return; }
+  closeModal('mTNick'); toast(s.sid + ' 학생 닉네임을 "' + v + '"(으)로 바꿨어요.'); loadOverview();
+});
+async function tNick(sid, action){
+  const r = await rpc('tvol_t_nick', { p_pw:S.teacherPw, p_sid:sid, p_action:action, p_new:null });
+  if (!r.ok){ toast(errMsg(r.err)); return; }
+  toast(action === 'reject' ? '요청을 거절했어요.' : '닉네임을 바꿨어요.'); loadOverview();
+}
+async function tDelStudent(s){
+  if (!await askConfirm(s.sid + ' (' + s.nick + ') 학생의 기록을 지울까요?\n학생은 다시 입장해야 해요.', '지우기')) return;
+  const r = await rpc('tvol_t_delete_student', { p_pw:S.teacherPw, p_sid:s.sid });
+  if (!r.ok){ toast(errMsg(r.err)); return; }
+  toast('기록을 지웠어요.'); loadOverview();
+}
+$('tToClass').addEventListener('click', () => {
+  if (S.pub){ S.wasPub = true; S.pub = false; }
+  S.asTeacher = true; clearInterval(T.timer);
+  showScreen('main'); updateHeader(); updateTabLocks();
+  clearInterval(pollTimer); pollTimer = setInterval(refreshState, 6000);
+  selectTab(S.active);
+});
+$('tLogout').addEventListener('click', teacherLogout);
+/* 1시간 동안 아무것도 누르지 않으면 교사 모드에서 자동으로 나감 */
+let lastTouch = Date.now();
+['pointerdown', 'keydown'].forEach(ev => addEventListener(ev, () => { lastTouch = Date.now(); }, true));
+setInterval(() => { if (S.teacherPw && Date.now() - lastTouch > 3600000){ toast('1시간 동안 쓰지 않아 교사 모드에서 나갔어요.'); teacherLogout(); } }, 30000);
+function teacherLogout(){
+  if (S.teacherPw) rpc('tvol_t_logout', { p_pw:S.teacherPw });
+  S.teacherPw = null; S.asTeacher = false; clearInterval(T.timer); T.data = null;
+  if (S.wasPub){ location.reload(); return; }
+  if (S.me) startStudent(); else { showScreen('entry'); startPublicCheck(); }
+}
+
+/* =====================================================================
+   애니메이션 반복
+   ===================================================================== */
+let lastT = performance.now();
+function loop(t){
+  const dt = Math.min(0.05, (t - lastT) / 1000); lastT = t;
+  if (!$('main').classList.contains('hidden')){
+    if (S.active === 'lab' && tabOpen('lab')){ for (let i = 0; i < 3; i++) labStep(dt / 3); labDraw(); labUI(); LAB_MB.poll(); }
+    else if (S.active === 'part' && tabOpen('part')){ for (let i = 0; i < 3; i++) partStep(dt / 3); partDraw(); partUI(); PART_MB.poll(); }
+    else if (S.active === 'life' && tabOpen('life')){ for (let i = 0; i < 3; i++) lifeStep(dt / 3); lifeUI(); LIFE_MB.poll(); }
+  }
+  requestAnimationFrame(loop);
+}
+window.addEventListener('resize', () => showPane());
+requestAnimationFrame(loop);
+
+/* ---------- 로그인 없이 보기 ---------- */
+let pubEntryTimer = null;
+async function checkPublic(){
+  if ($('entry').classList.contains('hidden')) return;
+  const r = await rpc('tvol_public_status', {});
+  $('pubEntry').classList.toggle('hidden', !(r.ok && r.pub));
+}
+function startPublicCheck(){ checkPublic(); clearInterval(pubEntryTimer); pubEntryTimer = setInterval(checkPublic, 5000); }
+$('pubBtn').addEventListener('click', async () => {
+  const r = await rpc('tvol_public_status', {});
+  if (!(r.ok && r.pub)){ $('pubEntry').classList.add('hidden'); toast('지금은 로그인 없이 볼 수 없어요.'); return; }
+  S.pub = true; S.tabs = r.tabs || {};
+  clearInterval(pubEntryTimer);
+  showScreen('main'); updateHeader(); updateTabLocks();
+  clearInterval(pollTimer); pollTimer = setInterval(refreshState, 5000);
+  selectTab(firstOpenTab() || 'lab');
+});
+$('loginBtn').addEventListener('click', () => location.reload());
+
+(async function boot(){
+  if (!configOk){ showScreen('entry'); return; }
+  startPublicCheck();
+  const me = loadMe();
+  if (me){
+    S.me = me;
+    const r = await rpc('tvol_state', { p_sid:me.sid, p_token:me.token });
+    if (r.ok){ S.nick = r.nick; S.cls = r.cls; startStudent(); return; }
+    if (r.err === 'no_student' || r.err === 'expired'){ saveMe(null); S.me = null; }
+    else { showMsg('entryErr', errMsg('net')); S.me = null; }
+  }
+  showScreen('entry');
+})();
+</script>
+</body>
+</html>
